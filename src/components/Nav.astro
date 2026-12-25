@@ -15,6 +15,7 @@ const fleetHref = pathForRoute('fleet', locale);
 const ratesHref = pathForRoute('rates', locale);
 const childSeatsHref = pathForRoute('childSeats', locale);
 const faqHref = pathForRoute('faqContact', locale);
+const blogHref = pathForRoute('blog', locale);
 
 const WA_NUMBER = '33634301292';
 const waHref = `https://wa.me/${WA_NUMBER}`;
@@ -81,7 +82,11 @@ const currentLocale = t(locale);
           {strings.nav.contact}
         </a>
       </li>
-    </ul>
+        <a class:list={['nav-link', routeKey === 'blog' && 'is-active']} href={blogHref}>
+          Blog
+        </a>
+       </li>    
+     </ul>
 
     <div class="flex items-center gap-2 md:gap-4">
       {/* Custom language menu — replaces the old native <select>. Matches the site's design system. */}
