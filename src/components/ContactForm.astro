@@ -1,4 +1,5 @@
 ---
+import { FIELD_LIMITS } from '../lib/submission';
 import { t } from '../i18n';
 import Icon from './Icon.astro';
 
@@ -71,6 +72,7 @@ const config = {
         <input
           id={`${uid}-name`}
           name="first_name"
+          maxlength={FIELD_LIMITS.firstName}
           type="text"
           class="field"
           required
@@ -84,6 +86,7 @@ const config = {
         <input
           id={`${uid}-email`}
           name="email"
+          maxlength={FIELD_LIMITS.email}
           type="email"
           class="field"
           required
@@ -108,6 +111,7 @@ const config = {
         <textarea
           id={`${uid}-msg`}
           name="message"
+          maxlength={FIELD_LIMITS.message}
           rows="4"
           class="field py-3"
           style="min-height: 128px; line-height: 1.5;"

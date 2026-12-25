@@ -29,45 +29,45 @@ export type PageCopy<P extends EditablePage> = ReturnType<typeof t>[P];
 /** Not wording: route codes the price lookup needs, and icon names. */
 const TECHNICAL_KEYS = new Set(['from', 'to', 'icon']);
 
-/** Minutes, not days: a text edited in the dashboard must appear soon. */
+/** Fresh for 5 minutes, never older than 15: an edit in the dashboard must appear soon. */
 export function cacheOnCdn(headers: Headers): void {
   headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
-  headers.set('Vercel-CDN-Cache-Control', 'max-age=300, stale-while-revalidate=86400');
+  headers.set('Vercel-CDN-Cache-Control', 'max-age=300, stale-while-revalidate=600');
 }
 
-/** The page's compiled text with the dashboard's edits applied. Never throws. */
-export async function editedCopy<P extends EditablePage>(page: P, locale: Locale): Promise<PageCopy<P>> {
+/**
+ * The page's compiled text with the dashboard's edits applied. Never throws.
+ * Also sets the page's caching: when the edits can't be read, the original text
+ * is shown once but NOT cached, or it would replace the edited page for everyone.
+ */
+export async function editedCopy<P extends EditablePage>(page: P, locale: Locale, headers: Headers): Promise<PageCopy<P>> {
   const compiled: PageCopy<P> = t(locale)[page];
   try {
-    return applyOverrides(compiled, await loadOverrides(getServerClient(), page, locale));
+    const overrides = await loadOverrides(getServerClient(), page, locale);
+    cacheOnCdn(headers);
+    return applyOverrides(compiled, overrides);
   } catch {
-    return compiled; // Supabase not configured
+    headers.set('Cache-Control', 'no-store');
+    return compiled;
   }
 }
 
-/** Load every non-null override for one page + locale. Never throws — a content
- *  table that can't be read must degrade to the compiled copy, not a blank page. */
+/** Every non-null override for one page + locale. Throws when the table can't be read. */
 export async function loadOverrides(
   db: Client,
   pageKey: string,
   locale: Locale,
 ): Promise<OverrideMap> {
   const map: OverrideMap = new Map();
-  try {
-    const { data, error } = await db
-      .from('page_overrides')
-      .select('field_key, value')
-      .eq('page_key', pageKey)
-      .eq('locale', locale)
-      .abortSignal(AbortSignal.timeout(2500));
-    if (error || !data) return map;
-    for (const row of data) {
-      if (typeof row.value === 'string' && row.value.trim() !== '') {
-        map.set(row.field_key, row.value);
-      }
-    }
-  } catch {
-    /* offline / not migrated yet — return the empty map */
+  const { data, error } = await db
+    .from('page_overrides')
+    .select('field_key, value')
+    .eq('page_key', pageKey)
+    .eq('locale', locale)
+    .abortSignal(AbortSignal.timeout(2500));
+  if (error) throw error;
+  for (const row of data) {
+    if (typeof row.value === 'string' && row.value.trim() !== '') map.set(row.field_key, row.value);
   }
   return map;
 }

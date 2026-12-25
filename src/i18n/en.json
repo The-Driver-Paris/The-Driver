@@ -17,6 +17,7 @@
   "localeName": "English",
   "flag": "🇬🇧",
   "nav": {
+    "skip": "Skip to content",
     "home": "Home",
     "disneyland": "Disneyland Paris",
     "fleet": "Our fleet",

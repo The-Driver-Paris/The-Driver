@@ -3,14 +3,13 @@
 export const prerender = false;
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ParisChauffeurPage from '../../components/ParisChauffeurPage.astro';
-import { cacheOnCdn, editedCopy } from '../../lib/pageContent';
+import { editedCopy } from '../../lib/pageContent';
 import { buildParisChauffeurSchema } from '../../utils/schema.js';
 
 const locale = 'es' as const;
-const copy = await editedCopy('parisChauffeur', locale);
+const copy = await editedCopy('parisChauffeur', locale, Astro.response.headers);
 const seo = copy.seo;
 const schema = buildParisChauffeurSchema({ locale, copy, siteUrl: Astro.site?.toString() ?? '' });
-cacheOnCdn(Astro.response.headers);
 ---
 
 <BaseLayout

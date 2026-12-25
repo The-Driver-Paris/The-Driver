@@ -3,14 +3,13 @@
 export const prerender = false;
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DisneylandPage from '../../components/DisneylandPage.astro';
-import { cacheOnCdn, editedCopy } from '../../lib/pageContent';
+import { editedCopy } from '../../lib/pageContent';
 import { buildDisneylandSchema } from '../../utils/schema.js';
 
 const locale = 'fr' as const;
-const copy = await editedCopy('disneyland', locale);
+const copy = await editedCopy('disneyland', locale, Astro.response.headers);
 const seo = copy.seo;
 const schema = buildDisneylandSchema({ locale, copy, siteUrl: Astro.site?.toString() ?? '' });
-cacheOnCdn(Astro.response.headers);
 ---
 
 <BaseLayout

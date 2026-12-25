@@ -43,9 +43,9 @@ export const prerender = true;
     const filter = document.querySelector<HTMLSelectElement>('[data-filter]')!;
     const search = document.querySelector<HTMLInputElement>('[data-search]')!;
     const STATUSES = ['new', 'contacted', 'confirmed', 'done', 'cancelled'];
-    let cache: BookingRow[] = [];
+    let cache: Row[] = [];
     // Everything except `raw`, the full original request: the list never shows it.
-    const COLUMNS = 'id, created_at, status, from_loc, to_loc, trip_type, pax, vehicle, trip_date, trip_time, return_date, return_time, flight_number, train_number, pickup_address, dropoff_address, child_seats, extra_stop, first_name, last_name, phone, email, price_estimate, locale, source, notes';
+    const COLUMNS = 'id, created_at, status, from_loc, to_loc, trip_type, pax, vehicle, trip_date, trip_time, return_date, return_time, flight_number, train_number, pickup_address, dropoff_address, child_seats, extra_stop, stop_details:raw->>extraStopDetails, first_name, last_name, phone, email, price_estimate, locale, source, notes';
 
     const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
     const fmt = (iso: string) => new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
@@ -54,7 +54,14 @@ export const prerender = true;
     const drafts = new Map<string, string>();
     const open = new Set<string>();
 
-    function detailRows(b: BookingRow): string {
+    type Row = BookingRow & { stop_details?: string | null };
+    /** Before December 2026 the column held 'true'/'false' and the place was only in the raw request. */
+    function stopText(b: Row): string | null {
+      if (!b.extra_stop || b.extra_stop === 'false') return null;
+      return b.extra_stop === 'true' || b.extra_stop === 'yes' ? b.stop_details || '✓' : b.extra_stop;
+    }
+
+    function detailRows(b: Row): string {
       const seats = (['cosy', 'siege', 'rehausseur'] as const)
         .map((k) => [Number(b.child_seats?.[k] ?? 0), T('bookings.seat.' + k)] as const)
         .filter(([n]) => n > 0).map(([n, label]) => `${n} × ${label}`).join(', ');
@@ -63,7 +70,7 @@ export const prerender = true;
         ['return', [b.return_date, b.return_time].filter(Boolean).join(' ') || null],
         ['vehicle', b.vehicle], ['flight', b.flight_number], ['train', b.train_number],
         ['pickup', b.pickup_address], ['dropoff', b.dropoff_address],
-        ['seats', seats || null], ['stop', b.extra_stop === 'yes' ? '✓' : b.extra_stop],
+        ['seats', seats || null], ['stop', stopText(b)],
         ['language', b.locale?.toUpperCase() ?? null],
       ];
       return rows.filter(([, v]) => v).map(([k, v]) => `<dt>${T('bookings.d.' + k)}</dt><dd>${esc(v)}</dd>`).join('');
@@ -102,7 +109,7 @@ export const prerender = true;
     async function load() {
       const { data, error } = await sb.from('bookings').select(COLUMNS).order('created_at', { ascending: false }).limit(500);
       if (error) { list.innerHTML = `<div class="a-card a-empty a-error">${T('bookings.loadError')}</div>`; return; }
-      cache = (data ?? []) as BookingRow[];
+      cache = (data ?? []) as unknown as Row[];
       render();
     }
 

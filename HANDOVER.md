@@ -304,7 +304,7 @@ can be run twice without harm; the undo steps are at the top of `0007`.
 Changing anything under `src/`, e-mail templates included, needs a new
 deployment. The text of the three landing pages (Disneyland, airport transfer,
 chauffeur hire) is the exception: edit it in the dashboard under Content, it
-appears on the site within about five minutes.
+appears on the site within about 5 minutes, 15 at most.
 
 ---
 

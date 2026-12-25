@@ -14,15 +14,15 @@ export type Payload = Record<string, unknown>;
 
 const MAX_PAX = 24;
 
-/** Longest accepted value per field. Anything not listed is dropped. */
-const FIELD_LIMITS: Record<string, number> = {
+/** Longest accepted value per field; the forms use it as `maxlength`. Anything not listed is dropped. */
+export const FIELD_LIMITS = {
   formType: 20, firstName: 80, lastName: 80, email: 254, countryCode: 8, phone: 40,
   pickup: 40, dropoff: 40, pickupStation: 80, dropoffStation: 80,
   date: 10, time: 8, returnDate: 10, returnTime: 8, tripType: 12,
-  flightNumber: 40, trainNumber: 40, pickupAddress: 300, dropoffAddress: 300,
+  flightNumber: 80, trainNumber: 80, pickupAddress: 300, dropoffAddress: 300,
   extraStopDetails: 300, notes: 2000, locale: 5, preferredLanguage: 5,
   message: 2000, page: 60,
-};
+} as const;
 
 const text = (v: unknown): string => (typeof v === 'string' || typeof v === 'number' ? String(v).trim() : '');
 const orNull = (v: unknown): string | null => text(v) || null;

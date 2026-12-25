@@ -17,6 +17,7 @@
   "localeName": "Español",
   "flag": "🇪🇸",
   "nav": {
+    "skip": "Ir al contenido",
     "home": "Inicio",
     "disneyland": "Disneyland París",
     "fleet": "Nuestra flota",

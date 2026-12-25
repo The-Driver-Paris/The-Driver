@@ -535,7 +535,8 @@ const currentLocale = t(locale);
     transition: grid-template-rows 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .nav-drawer[data-open="true"] { grid-template-rows: 1fr; }
-  .nav-drawer-inner { overflow: hidden; }
+  /* Scrolls by itself: on a phone held sideways the menu is taller than the screen. */
+  .nav-drawer-inner { max-height: calc(100dvh - 68px); overflow: hidden auto; overscroll-behavior: contain; }
   .nav-drawer-link {
     display: block;
     padding: 14px 4px;
@@ -571,6 +572,8 @@ const currentLocale = t(locale);
         drawer.inert = !open; // closed links must not take keyboard focus
         document.body.style.overflow = open ? 'hidden' : '';
       };
+      // Turning a tablet can hide the menu and its button: give the page back its scroll.
+      matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
       toggle.addEventListener('click', () => setOpen(drawer.dataset.open !== 'true'));
       drawer.addEventListener('click', (e) => {
         if ((e.target as HTMLElement).closest('a')) setOpen(false);

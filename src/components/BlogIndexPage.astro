@@ -1,40 +1,18 @@
 ---
-// Blog index, one per language. The four route files in src/pages only pass `locale`.
+// Blog index, one per language. The four route files in src/pages load the data (lib/blogIndex.ts).
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getServerClient } from '../lib/supabase';
-import { cacheOnCdn } from '../lib/pageContent';
+import type { BlogIndexData } from '../lib/blogIndex';
 import {
-  listPublishedPosts, getBlogSettings, getPublishedTags,
   postExcerpt, postPath, formatPostDate, readingMinutes,
 } from '../lib/blog';
 import { BLOG_STRINGS } from '../lib/blogStrings';
 import { pathForRoute } from '../i18n';
 import type { Locale } from '../lib/database.types';
 
-interface Props { locale: Locale }
-const { locale } = Astro.props;
+interface Props { locale: Locale; data: BlogIndexData }
+const { locale, data } = Astro.props;
+const { settings, list, tags, tag, loadError } = data;
 const s = BLOG_STRINGS[locale];
-
-const params = Astro.url.searchParams;
-const page = Math.min(1000, Math.max(1, parseInt(params.get('page') ?? '1', 10) || 1));
-const tag = params.get('tag')?.slice(0, 60) || undefined;
-
-let settings = null;
-let list = { posts: [], total: 0, page: 1, pageSize: 9, pageCount: 1 } as Awaited<ReturnType<typeof listPublishedPosts>>;
-let tags: string[] = [];
-let loadError = false;
-try {
-  const db = getServerClient();
-  settings = await getBlogSettings(db);
-  [list, tags] = await Promise.all([
-    listPublishedPosts(db, { locale, page, pageSize: settings?.posts_per_page ?? 9, tag }),
-    getPublishedTags(db, locale),
-  ]);
-} catch {
-  loadError = true;
-}
-if (loadError) Astro.response.status = 503;
-else cacheOnCdn(Astro.response.headers);
 
 const heading = settings?.[`title_${locale}`]?.trim() || s.heading;
 const intro = settings?.[`intro_${locale}`]?.trim() || s.intro;

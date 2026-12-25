@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { ADMIN_STRINGS } from '../src/lib/adminI18n';
 import { isLive, postPath } from '../src/lib/blog';
 import { csvCell, toCsv } from '../src/lib/csv';
-import { applyOverrides, flattenCopy } from '../src/lib/pageContent';
+import { applyOverrides, editedCopy, flattenCopy } from '../src/lib/pageContent';
 import { renderMarkdown } from '../src/lib/markdown';
 import { t } from '../src/i18n';
 import { LEGAL_KEYS, LEGAL_TEXTS, legalPage, type Locale } from '../src/lib/legal';
@@ -37,6 +37,13 @@ describe('legal pages', () => {
 });
 
 describe('page text editor', () => {
+  it('never lets the CDN keep the original text when the edits could not be read', async () => {
+    const headers = new Headers();
+    // No database is configured under test, so the read fails.
+    expect(await editedCopy('disneyland', 'en', headers)).toEqual(t('en').disneyland);
+    expect(headers.get('Cache-Control')).toBe('no-store');
+    expect(headers.has('Vercel-CDN-Cache-Control')).toBe(false);
+  });
   it('shows an edited title on the page and keeps the rest', () => {
     const copy = applyOverrides(t('en').disneyland, new Map([['hero.title', 'New title']]));
     const { d, routeItems } = disneylandData('en', copy);

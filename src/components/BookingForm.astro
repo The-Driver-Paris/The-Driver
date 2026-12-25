@@ -1,4 +1,5 @@
 ---
+import { FIELD_LIMITS } from '../lib/submission';
 import { PICKUP_POINTS, DROP_POINTS, PRICES, VEHICLE_CAPACITY, ROUND_TRIP_DISCOUNT } from '../data/routes.js';
 import { t, pathForRoute } from '../i18n';
 import LocationPicker from './LocationPicker.astro';
@@ -243,6 +244,7 @@ function isoToFlag(iso: string): string {
           <input
             id={`${uid}-flight`}
             name="flight_number"
+            maxlength={FIELD_LIMITS.flightNumber}
             type="text"
             class="field"
             inputmode="text"
@@ -277,6 +279,7 @@ function isoToFlag(iso: string): string {
           <input
             id={`${uid}-train`}
             name="train_number"
+            maxlength={FIELD_LIMITS.trainNumber}
             type="text"
             class="field"
             inputmode="text"
@@ -296,6 +299,7 @@ function isoToFlag(iso: string): string {
           <input
             id={`${uid}-pickup-address`}
             name="pickup_address"
+            maxlength={FIELD_LIMITS.pickupAddress}
             type="text"
             class="field"
             autocomplete="street-address"
@@ -314,6 +318,7 @@ function isoToFlag(iso: string): string {
           <input
             id={`${uid}-dropoff-address`}
             name="dropoff_address"
+            maxlength={FIELD_LIMITS.dropoffAddress}
             type="text"
             class="field"
             autocomplete="street-address"
@@ -536,6 +541,7 @@ function isoToFlag(iso: string): string {
                 <input
                   id={`${uid}-stop-details`}
                   name="extra_stop_details"
+                  maxlength={FIELD_LIMITS.extraStopDetails}
                   type="text"
                   class="field"
                   placeholder={f.options.extraStopPlaceholder}
@@ -565,6 +571,7 @@ function isoToFlag(iso: string): string {
             <input
               id={`${uid}-firstname`}
               name="first_name"
+              maxlength={FIELD_LIMITS.firstName}
               type="text"
               class="field"
               autocomplete="given-name"
@@ -577,6 +584,7 @@ function isoToFlag(iso: string): string {
             <input
               id={`${uid}-lastname`}
               name="last_name"
+              maxlength={FIELD_LIMITS.lastName}
               type="text"
               class="field"
               autocomplete="family-name"
@@ -606,6 +614,7 @@ function isoToFlag(iso: string): string {
             <input
               id={`${uid}-phone`}
               name="phone_number"
+              maxlength={FIELD_LIMITS.phone}
               type="tel"
               class="field"
               inputmode="tel"
@@ -621,6 +630,9 @@ function isoToFlag(iso: string): string {
           <input
             id={`${uid}-email`}
             name="email"
+            maxlength={FIELD_LIMITS.email}
+            pattern=".+@[^.@]+([.][^.@]+)+"
+            title="name@example.com"
             type="email"
             class="field"
             inputmode="email"

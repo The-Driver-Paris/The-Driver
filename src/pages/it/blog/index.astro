@@ -1,6 +1,9 @@
 ---
 export const prerender = false;
 import BlogIndexPage from '../../../components/BlogIndexPage.astro';
+import { loadBlogIndex } from '../../../lib/blogIndex';
+
+const data = await loadBlogIndex(Astro.url, 'it', Astro.response);
 ---
 
-<BlogIndexPage locale="it" />
+<BlogIndexPage locale="it" data={data} />

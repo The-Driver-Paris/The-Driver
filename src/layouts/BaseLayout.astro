@@ -7,7 +7,7 @@ import ConsentBanner from '../components/ConsentBanner.astro';
 import FancyDateTime from '../components/FancyDateTime.astro';
 import { ClientRouter } from 'astro:transitions';
 import { REVIEW_AVERAGE, REVIEW_TOTAL_COUNT } from '../data/reviews.js';
-import { DEFAULT_LOCALE, LOCALES, pathForRoute, ROUTE_KEYS } from '../i18n';
+import { t, DEFAULT_LOCALE, LOCALES, pathForRoute, ROUTE_KEYS } from '../i18n';
 
 interface Props {
   locale?: 'fr' | 'en' | 'es' | 'it';
@@ -266,8 +266,9 @@ const extraSchemas = Array.isArray(structuredData)
       <span class="scroll-progress-bar"></span>
     </div>
 
+    <a class="skip-link" href="#main">{t(locale).nav.skip}</a>
     <Nav locale={locale} routeKey={routeKey} />
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer locale={locale} routeKey={routeKey} />

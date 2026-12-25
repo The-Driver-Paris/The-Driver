@@ -57,7 +57,8 @@ export async function listPublishedPosts(
   if (opts.tag) q = q.contains('tags', [opts.tag]);
 
   const { data, error, count } = await q;
-  if (error) throw error;
+  // PGRST103: a page number past the end. That is an empty page, not a failure.
+  if (error && error.code !== 'PGRST103') throw error;
 
   const total = count ?? 0;
   return {
