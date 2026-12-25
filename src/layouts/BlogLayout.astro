@@ -1,0 +1,156 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  date: Date;
+  lang: 'en' | 'es';
+  canonicalPath: string;
+}
+
+const { title, description, date, lang, canonicalPath } = Astro.props;
+
+const formattedDate = new Intl.DateTimeFormat(lang === 'es' ? 'es-ES' : 'en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+}).format(date);
+
+const copy =
+  lang === 'es'
+    ? {
+        back: '← Volver al blog',
+        badge: 'Español',
+        ctaTitle: '¿Necesitas un traslado privado en París?',
+        ctaText: 'Tarifa fija, sillas infantiles gratuitas (bebé, niño, elevador) y seguimiento de vuelo 24/7.',
+        ctaBtn: 'Reservar ahora',
+        waBtn: 'WhatsApp',
+      }
+    : {
+        back: '← Back to blog',
+        badge: 'English',
+        ctaTitle: 'Need a private transfer in Paris?',
+        ctaText: 'Fixed fares, free child seats (infant carrier, baby seat, booster), and 24/7 flight tracking.',
+        ctaBtn: 'Book now',
+        waBtn: 'WhatsApp',
+      };
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: date.toISOString(),
+  inLanguage: lang,
+  author: { '@type': 'Organization', name: 'Driver Services' },
+  publisher: { '@type': 'Organization', name: 'Driver Services' },
+};
+---
+
+<BaseLayout
+  locale={lang}
+  title={`${title} — Driver Services`}
+  description={description}
+  routeKey="blog"
+  hreflang={[lang]}
+  canonicalPath={canonicalPath}
+  structuredData={articleSchema}
+>
+  <article class="has-grain section-y page-x">
+    <div class="mx-auto max-w-3xl">
+      <div class="mb-8 flex flex-wrap items-center gap-3">
+        <a href="/blog/" class="meta-label link-underline text-graphite hover:text-ink">
+          {copy.back}
+        </a>
+        <span class="text-smoke">•</span>
+        <span class="rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
+          {copy.badge}
+        </span>
+        <time class="meta-label" datetime={date.toISOString()}>
+          {formattedDate}
+        </time>
+      </div>
+
+      <h1 class="h1 mb-6 text-ink">{title}</h1>
+      <p class="body-lg mb-10 border-b border-smoke pb-8">{description}</p>
+
+      <div class="blog-prose">
+        <slot />
+      </div>
+
+      <aside class="mt-14 rounded-card border border-smoke bg-paper p-8 shadow-card">
+        <h2 class="h3 mb-3 text-ink">{copy.ctaTitle}</h2>
+        <p class="mb-6 text-graphite">{copy.ctaText}</p>
+        <div class="flex flex-wrap gap-3">
+          <a href={lang === 'es' ? '/es/' : '/'} class="btn-primary">
+            {copy.ctaBtn}
+          </a>
+          <a
+            href="https://wa.me/33634301292"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary"
+          >
+            {copy.waBtn} · +33 6 34 30 12 92
+          </a>
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .blog-prose {
+    color: var(--color-graphite);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .blog-prose h2 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    font-size: 28px;
+    line-height: 1.2;
+    margin-top: 2.25rem;
+    margin-bottom: 0.9rem;
+  }
+  .blog-prose h3 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    font-size: 22px;
+    line-height: 1.3;
+    margin-top: 1.75rem;
+    margin-bottom: 0.65rem;
+  }
+  .blog-prose p {
+    margin-bottom: 1.25rem;
+  }
+  .blog-prose ul,
+  .blog-prose ol {
+    margin: 1rem 0 1.4rem 1.25rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .blog-prose ul { list-style: disc; }
+  .blog-prose ol { list-style: decimal; }
+  .blog-prose strong {
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+  .blog-prose a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .blog-prose blockquote {
+    margin: 2rem 0;
+    padding: 1.25rem 1.5rem;
+    background: var(--color-paper);
+    border-left: 3px solid var(--color-accent);
+    border-radius: 0 var(--radius-card) var(--radius-card) 0;
+    color: var(--color-ink);
+  }
+  .blog-prose blockquote p:last-child {
+    margin-bottom: 0;
+  }
+</style>
