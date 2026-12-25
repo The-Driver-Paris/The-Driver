@@ -3,3 +3,4 @@ Allow: /
 Disallow: /admin
 
 Sitemap: https://thedriver.fr/sitemap-index.xml
+Sitemap: https://thedriver.fr/blog/sitemap.xml

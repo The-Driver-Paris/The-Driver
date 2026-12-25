@@ -6,9 +6,25 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database, BlogPostRow, BlogSettingsRow, Locale } from './database.types';
+import { pathForRoute } from '../i18n/routes.js';
 import { renderMarkdown, excerptFromMarkdown } from './markdown';
 
 type Client = SupabaseClient<Database>;
+
+/** A scheduled article is live once its date has passed; the database policy
+ *  (0007_hardening.sql) hides it until then. */
+const LIVE_STATUSES: BlogPostRow['status'][] = ['published', 'scheduled'];
+
+/** Public address of an article, in its own language. */
+export function postPath(locale: Locale, slug: string): string {
+  return `${pathForRoute('blog', locale)}${encodeURIComponent(slug)}/`;
+}
+
+/** Can visitors open it now? */
+export function isLive(p: Pick<BlogPostRow, 'status' | 'published_at'>, now = Date.now()): boolean {
+  const due = p.published_at ? new Date(p.published_at).getTime() <= now : p.status === 'published';
+  return p.status !== 'draft' && due;
+}
 
 export interface BlogListPage {
   posts: BlogPostRow[];
@@ -32,7 +48,7 @@ export async function listPublishedPosts(
     .from('blog_posts')
     .select('*', { count: 'exact' })
     .eq('locale', opts.locale)
-    .eq('status', 'published')
+    .in('status', LIVE_STATUSES)
     .or(`published_at.is.null,published_at.lte.${new Date().toISOString()}`)
     .order('published_at', { ascending: false, nullsFirst: false })
     .order('created_at', { ascending: false })
@@ -63,7 +79,7 @@ export async function getPublishedPost(
     .select('*')
     .eq('locale', opts.locale)
     .eq('slug', opts.slug)
-    .eq('status', 'published')
+    .in('status', LIVE_STATUSES)
     .or(`published_at.is.null,published_at.lte.${new Date().toISOString()}`)
     .maybeSingle();
   if (error) throw error;
@@ -80,7 +96,7 @@ export async function getRelatedPosts(
     .from('blog_posts')
     .select('*')
     .eq('locale', opts.locale)
-    .eq('status', 'published')
+    .in('status', LIVE_STATUSES)
     .neq('id', opts.excludeId)
     .or(`published_at.is.null,published_at.lte.${new Date().toISOString()}`)
     .order('published_at', { ascending: false, nullsFirst: false })
@@ -91,17 +107,51 @@ export async function getRelatedPosts(
   return data ?? [];
 }
 
+/** A public article with its neighbours, null when it doesn't exist (404), or
+ *  'unavailable' when the database didn't answer: a 404 then would tell Google
+ *  to drop a page that exists. */
+export async function loadBlogPost(
+  db: Client,
+  opts: { locale: Locale; slug: string },
+): Promise<{ post: BlogPostRow; related: BlogPostRow[] } | 'unavailable' | null> {
+  try {
+    const post = await getPublishedPost(db, opts);
+    if (!post) return null;
+    const related = await getRelatedPosts(db, {
+      locale: opts.locale, excludeId: post.id, tags: post.tags,
+    }).catch(() => []);
+    return { post, related };
+  } catch {
+    return 'unavailable';
+  }
+}
+
 /** All distinct tags across published posts in a locale. */
 export async function getPublishedTags(db: Client, locale: Locale): Promise<string[]> {
   const { data, error } = await db
     .from('blog_posts')
     .select('tags')
     .eq('locale', locale)
-    .eq('status', 'published');
+    .in('status', LIVE_STATUSES);
   if (error) throw error;
   const set = new Set<string>();
   for (const row of data ?? []) for (const t of row.tags ?? []) set.add(t);
   return [...set].sort();
+}
+
+/** Address and date of every public article, for the sitemap. */
+export async function listSitemapPosts(
+  db: Client,
+): Promise<Pick<BlogPostRow, 'locale' | 'slug' | 'updated_at'>[]> {
+  const { data, error } = await db
+    .from('blog_posts')
+    .select('locale, slug, updated_at')
+    .in('status', LIVE_STATUSES)
+    .or(`published_at.is.null,published_at.lte.${new Date().toISOString()}`)
+    .order('published_at', { ascending: false, nullsFirst: false })
+    .limit(1000);
+  if (error) throw error;
+  return data ?? [];
 }
 
 export async function getBlogSettings(db: Client): Promise<BlogSettingsRow | null> {

@@ -150,7 +150,8 @@
       "vehicleOrSimilar": "o similar"
     },
     "submit": {
-      "cta": "Confirmar mi reserva"
+      "cta": "Confirmar mi reserva",
+      "error": "No se ha podido enviar su reserva. Inténtelo de nuevo o reserve por WhatsApp: +33 6 34 30 12 92"
     },
     "success": {
       "title": "Reserva enviada.",
@@ -531,9 +532,7 @@
     },
     "legalLine": {
       "siretLabel": "SIRET",
-      "siretValue": "—",
-      "licenseLabel": "Licencia VTC",
-      "licenseValue": "—"
+      "licenseLabel": "Licencia VTC"
     }
   },
   "pages": {
@@ -1489,5 +1488,13 @@
       "whatsapp": "WhatsApp",
       "footnote": "Disponible 24/7 · Respuesta en 1 h · Precio fijo antes de confirmar"
     }
+  },
+  "consent": {
+    "label": "Cookies",
+    "text": "Nos gustaría usar las cookies de Google Ads para saber si nuestros anuncios generan reservas. No se carga nada sin su acuerdo.",
+    "more": "Política de privacidad",
+    "refuse": "Rechazar",
+    "accept": "Aceptar",
+    "reopen": "Cookies"
   }
 }

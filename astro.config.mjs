@@ -4,6 +4,10 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
+import { ROUTES } from './src/i18n/routes.js';
+
+// The legal pages are noindex, like the thank-you page.
+const legalPaths = [ROUTES.legalNotice, ROUTES.terms, ROUTES.privacy].flatMap((r) => Object.values(r));
 
 // https://astro.build/config
 export default defineConfig({
@@ -33,7 +37,8 @@ export default defineConfig({
       // `/thank-you/` ships `<meta name="robots" content="noindex">`. Listing a
       // noindex URL in the sitemap makes Search Console report
       // "Submitted URL marked 'noindex'", so keep it out. `/admin` is private.
-      filter: (page) => !page.includes('/thank-you') && !page.includes('/admin'),
+      // The FR/ES/IT blogs are listed by /blog/sitemap.xml once they have articles.
+      filter: (page) => !legalPaths.includes(new URL(page).pathname) && !/\/thank-you|\/admin|\/404|\/(fr|es|it)\/blog/.test(page),
       i18n: {
         defaultLocale: 'en',
         locales: {

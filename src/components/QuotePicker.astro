@@ -351,7 +351,7 @@ const uid = 'qp-' + Math.random().toString(36).slice(2, 9);
     height: 48px; padding: 0 14px; width: 100%; min-width: 0; box-sizing: border-box;
     border-radius: var(--radius-input, 12px); border: 1px solid var(--color-smoke);
     background: var(--color-paper); color: var(--color-ink);
-    font-family: var(--font-sans); font-size: 15px;
+    font-family: var(--font-sans); font-size: 16px; /* under 16px, iPhones zoom in on focus */
     transition: border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
   }
   .qp-input:focus {

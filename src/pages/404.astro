@@ -1,0 +1,36 @@
+---
+// Real "not found" page, in the language of the address (/fr/…, /es/…, /it/…).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { pathForRoute } from '../i18n';
+
+const blocks = [
+  { l: 'en', title: 'This page doesn’t exist.', body: 'The address may have changed. You can still get a fixed price in a few seconds.', home: 'Get a price', rates: 'See all fares' },
+  { l: 'fr', title: 'Cette page n’existe pas.', body: 'L’adresse a peut-être changé. Vous pouvez toujours obtenir un prix fixe en quelques secondes.', home: 'Obtenir un prix', rates: 'Voir les tarifs' },
+  { l: 'es', title: 'Esta página no existe.', body: 'Puede que la dirección haya cambiado. Aún puede obtener un precio fijo en unos segundos.', home: 'Obtener un precio', rates: 'Ver las tarifas' },
+  { l: 'it', title: 'Questa pagina non esiste.', body: 'L’indirizzo potrebbe essere cambiato. Può comunque ottenere un prezzo fisso in pochi secondi.', home: 'Ottieni un prezzo', rates: 'Vedi le tariffe' },
+] as const;
+---
+
+<BaseLayout title="Page not found — Driver Services" noindex hreflang={[]}>
+  <section class="section-y page-x mx-auto max-w-[640px] text-center">
+    <p class="meta-label mb-3">404</p>
+    {blocks.map((b) => (
+      <div data-nf={b.l} lang={b.l} hidden={b.l !== 'en'}>
+        <h1 class="h2 text-balance">{b.title}</h1>
+        <p class="body-lg mt-4">{b.body}</p>
+        <p class="mt-8 flex flex-wrap justify-center gap-3">
+          <a class="btn-primary inline-flex" href={pathForRoute('home', b.l)}>{b.home}</a>
+          <a class="btn-secondary inline-flex" href={pathForRoute('rates', b.l)}>{b.rates}</a>
+        </p>
+      </div>
+    ))}
+  </section>
+  <script is:inline>
+    (function () {
+      var m = /^\/(fr|es|it)(\/|$)/.exec(location.pathname);
+      if (!m) return;
+      document.documentElement.lang = m[1];
+      document.querySelectorAll('[data-nf]').forEach(function (el) { el.hidden = el.dataset.nf !== m[1]; });
+    })();
+  </script>
+</BaseLayout>

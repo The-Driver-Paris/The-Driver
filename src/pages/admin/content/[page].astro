@@ -1,14 +1,13 @@
 ---
 import AdminShell from '../_AdminShell.astro';
 import { t, LOCALES } from '../../../i18n';
-import { flattenCopy } from '../../../lib/pageContent';
+import { EDITABLE_PAGES, flattenCopy } from '../../../lib/pageContent';
 // Client-rendered shell — see src/pages/admin/index.astro. The editable page set
 // is fixed, so every route is known at build time and prerenders statically.
 export const prerender = true;
 
 export function getStaticPaths() {
-  // Must be self-contained — Astro runs getStaticPaths in an isolated scope.
-  return ['disneyland', 'parisTransfer', 'parisChauffeur'].map((page) => ({ params: { page } }));
+  return EDITABLE_PAGES.map((page) => ({ params: { page } }));
 }
 const pageKey = Astro.params.page ?? '';
 
@@ -48,7 +47,7 @@ for (const l of LOCALES) {
     </div>
   </form>
 
-  <style>
+  <style is:global>
     .seg { display: inline-flex; background: #eceff3; border-radius: 10px; padding: 3px; gap: 2px; }
     .seg-btn { border: 0; background: none; padding: 7px 16px; border-radius: 8px; font: inherit; font-weight: 600; font-size: 13px; color: var(--a-muted); cursor: pointer; }
     .seg-btn[aria-pressed="true"] { background: var(--a-card); color: var(--a-text); box-shadow: var(--a-shadow); }
@@ -62,15 +61,15 @@ for (const l of LOCALES) {
   </script>
 
   <script>
+    import { adminT as T, adminToast as toast } from '../../../lib/adminUi';
     import { getBrowserClient } from '../../../lib/supabase';
     const { pageKey, compiled, locales } = window.__contentEditor!;
     const sb = getBrowserClient();
-    const toast = window.adminToast;
-    const T = window.adminT;
     const fields = document.querySelector<HTMLElement>('[data-fields]')!;
     const count = document.querySelector<HTMLElement>('[data-count]')!;
     let overrides: Record<string, Record<string, string>> = {};
     let active = locales[0];
+    let loaded = false;
 
     const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
     const labelFor = (p: string) => p.replace(/\.(\d+)\./g, ' #$1 ').replace(/\./g, ' › ');
@@ -81,9 +80,9 @@ for (const l of LOCALES) {
         const val = overrides[active]?.[leaf.path] ?? '';
         const multiline = leaf.text.length > 90;
         const input = multiline
-          ? `<textarea class="a-textarea" data-path="${esc(leaf.path)}" placeholder="${esc(leaf.text)}" style="min-height:64px">${esc(val)}</textarea>`
-          : `<input class="a-input" data-path="${esc(leaf.path)}" placeholder="${esc(leaf.text)}" value="${esc(val)}" />`;
-        return `<div class="fld"><label>${esc(labelFor(leaf.path))}</label>${input}</div>`;
+          ? `<textarea class="a-textarea" id="f-${esc(leaf.path)}" data-path="${esc(leaf.path)}" placeholder="${esc(leaf.text)}" style="min-height:64px">${esc(val)}</textarea>`
+          : `<input class="a-input" id="f-${esc(leaf.path)}" data-path="${esc(leaf.path)}" placeholder="${esc(leaf.text)}" value="${esc(val)}" />`;
+        return `<div class="fld"><label for="f-${esc(leaf.path)}">${esc(labelFor(leaf.path))}</label>${input}</div>`;
       }).join('');
       updateCount();
     }
@@ -106,14 +105,21 @@ for (const l of LOCALES) {
       btn.addEventListener('click', () => {
         active = btn.dataset.tab!;
         document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        renderFields();
+        if (loaded) renderFields();
       });
     }
 
     async function load() {
       const { data, error } = await sb.from('page_overrides')
         .select('field_key, locale, value').eq('page_key', pageKey);
-      if (error) toast(T('toast.loadError'), 'err');
+      if (error) {
+        // Never show the form on a failed load: saving it would delete every
+        // text that couldn't be read.
+        fields.innerHTML = `<span class="a-error">${T('toast.loadError')}</span>`;
+        toast(T('toast.loadError'), 'err');
+        return;
+      }
+      loaded = true;
       overrides = {};
       for (const row of data ?? []) {
         if (row.value && row.value.trim() !== '') {
@@ -126,6 +132,7 @@ for (const l of LOCALES) {
 
     document.querySelector('[data-form]')?.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!loaded) return;
       const save = document.querySelector<HTMLButtonElement>('[data-save]')!;
       save.disabled = true;
       try {
@@ -140,8 +147,9 @@ for (const l of LOCALES) {
           if (error) { toast(T('toast.saveError'), 'err'); return; }
         }
         const keep = new Set(desired.map((d) => `${d.locale}::${d.field_key}`));
-        const { data: existing } = await sb.from('page_overrides')
+        const { data: existing, error: readError } = await sb.from('page_overrides')
           .select('id, field_key, locale').eq('page_key', pageKey);
+        if (readError) { toast(T('toast.saveError'), 'err'); return; }
         const stale = (existing ?? []).filter((r) => !keep.has(`${r.locale}::${r.field_key}`)).map((r) => r.id);
         if (stale.length) {
           const { error } = await sb.from('page_overrides').delete().in('id', stale);

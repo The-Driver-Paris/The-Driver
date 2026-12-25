@@ -1,12 +1,16 @@
 ---
+// Server-rendered (then cached) so text edited in the dashboard appears without a deploy.
+export const prerender = false;
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ParisTransferPage from '../components/ParisTransferPage.astro';
-import { t } from '../i18n';
+import { cacheOnCdn, editedCopy } from '../lib/pageContent';
 import { buildParisTransferSchema } from '../utils/schema.js';
 
 const locale = 'en' as const;
-const seo = t(locale).parisTransfer.seo;
-const schema = buildParisTransferSchema({ locale, siteUrl: Astro.site?.toString() ?? '' });
+const copy = await editedCopy('parisTransfer', locale);
+const seo = copy.seo;
+const schema = buildParisTransferSchema({ locale, copy, siteUrl: Astro.site?.toString() ?? '' });
+cacheOnCdn(Astro.response.headers);
 ---
 
 <BaseLayout
@@ -16,5 +20,5 @@ const schema = buildParisTransferSchema({ locale, siteUrl: Astro.site?.toString(
   description={seo.description}
   structuredData={schema}
 >
-  <ParisTransferPage locale={locale} />
+  <ParisTransferPage locale={locale} copy={copy} />
 </BaseLayout>

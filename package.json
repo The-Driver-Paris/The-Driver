@@ -12,22 +12,28 @@
     "astro": "astro",
     "optimize-images": "node scripts/optimize-images.js",
     "make-og": "node scripts/make-og-image.js",
-    "generate-favicons": "node scripts/generate-favicons.js"
+    "generate-favicons": "node scripts/generate-favicons.js",
+    "typecheck": "astro check",
+    "test": "vitest run"
   },
   "dependencies": {
     "@astrojs/vercel": "^10.0.8",
     "@supabase/supabase-js": "^2.116.0",
     "@tailwindcss/vite": "^4.2.4",
     "astro": "^6.1.9",
-    "tailwindcss": "^4.2.4",
-    "thedriver": "file:"
+    "tailwindcss": "^4.2.4"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.8",
+    "@astrojs/check": "^0.9.12",
     "@astrojs/sitemap": "^3.7.2",
+    "@electric-sql/pglite": "^0.6.4",
     "sharp": "^0.34.5",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
   },
   "license": "UNLICENSED",
-  "author": "Alaa Younsi (https://alaayounsi.vercel.app/)"
+  "author": "Alaa Younsi (https://alaayounsi.vercel.app/)",
+  "overrides": {
+    "@astrojs/language-server": "2.16.6"
+  }
 }

@@ -1,15 +1,18 @@
 ---
 import { pathForRoute } from '../i18n';
 import { disneylandData } from '../utils/disneyland.js';
+import type { PageCopy } from '../lib/pageContent';
 import Icon from './Icon.astro';
 import PageCloseCTA from './PageCloseCTA.astro';
 
 interface Props {
   locale: 'fr' | 'en' | 'es' | 'it';
+  /** Page text with the dashboard's edits applied (lib/pageContent.ts). */
+  copy: PageCopy<'disneyland'>;
 }
 
-const { locale } = Astro.props;
-const { d, routeItems, faqItems } = disneylandData(locale);
+const { locale, copy } = Astro.props;
+const { d, routeItems, faqItems } = disneylandData(locale, copy);
 
 // Deep-link to the home hero with the route pre-filled. BookingModal reads
 // ?pickup=&dropoff= on load and only auto-opens on #booking-form, so #hero
@@ -68,7 +71,7 @@ const waHref = 'https://wa.me/33634301292';
     </div>
 
     <ul class="dl-route-grid" data-reveal data-reveal-delay="1">
-      {routeItems.map((r: any) => (
+      {routeItems.map((r) => (
         <li class="dl-route-card">
           <div class="dl-route-body">
             <h3 class="dl-route-name">{r.name}</h3>
@@ -120,7 +123,7 @@ const waHref = 'https://wa.me/33634301292';
     </div>
 
     <ul class="dl-fam-grid" data-reveal data-reveal-delay="1">
-      {d.families.items.map((item: any) => (
+      {d.families.items.map((item) => (
         <li class="dl-fam-card">
           <span class="dl-fam-icon" aria-hidden="true">
             <Icon name={item.icon} size={22} strokeWidth={1.6} />
@@ -146,7 +149,7 @@ const waHref = 'https://wa.me/33634301292';
       {[
         { key: 'car', img: 'tesla', data: d.vehicles.car },
         { key: 'van', img: 'vito', data: d.vehicles.van },
-      ].map((v: any) => (
+      ].map((v) => (
         <article class="dl-veh-card">
           <div class="dl-veh-media">
             <picture>
@@ -177,7 +180,7 @@ const waHref = 'https://wa.me/33634301292';
     </div>
 
     <ol class="dl-how-grid" data-reveal data-reveal-delay="1">
-      {d.how.steps.map((step: any, i: number) => (
+      {d.how.steps.map((step, i) => (
         <li class="dl-how-step">
           <span class="dl-how-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3 class="dl-how-title">{step.title}</h3>
@@ -198,7 +201,7 @@ const waHref = 'https://wa.me/33634301292';
     </header>
 
     <ul class="dl-faq-list mt-10 md:mt-14">
-      {faqItems.map((item: any, i: number) => (
+      {faqItems.map((item, i) => (
         <li class="dl-faq-row" data-reveal data-reveal-delay={String((i % 4) + 1)}>
           <details class="dl-faq-item">
             <summary class="dl-faq-summary">

@@ -1,0 +1,14 @@
+---
+export const prerender = false;
+import BlogPostPage from '../../../components/BlogPostPage.astro';
+import { loadBlogPost } from '../../../lib/blog';
+import { cacheOnCdn } from '../../../lib/pageContent';
+import { getServerClient } from '../../../lib/supabase';
+
+const found = await loadBlogPost(getServerClient(), { locale: 'it', slug: Astro.params.slug ?? '' });
+if (found === 'unavailable') return new Response('Temporarily unavailable', { status: 503, headers: { 'Retry-After': '60' } });
+if (!found) return new Response(null, { status: 404 });
+cacheOnCdn(Astro.response.headers);
+---
+
+<BlogPostPage post={found.post} related={found.related} />

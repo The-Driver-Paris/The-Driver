@@ -42,7 +42,8 @@ customer gets a confirmation email.
 - **Booking and contact flows** that send branded HTML emails through Resend.
 - **Private admin dashboard** for bookings, messages, blog posts, page copy and
   staff accounts, with permissions set per section.
-- **Blog** managed from the dashboard, with per-post SEO and an RSS feed.
+- **Blog** managed from the dashboard in 4 languages, with scheduled
+  publishing, per-post SEO, its own sitemap and an RSS feed.
 
 ## Design
 
@@ -89,17 +90,17 @@ utilities, so the whole site shares one visual system.
 
 ## Performance
 
-- **Static first.** Every marketing page is pre-rendered to plain HTML at
-  build time. Only the booking API, the blog and the admin dashboard run on
-  the server.
+- **Static first.** Most pages are pre-rendered to plain HTML at build time.
+  The landing pages whose text can be edited in the dashboard, and the blog,
+  are rendered on the server and then cached by the CDN.
 - **Almost no JavaScript.** Interactions are small vanilla scripts. There is
   no framework runtime to download or hydrate.
 - **Modern images.** Every photo is served through `<picture>` as
   AVIF → WebP → JPEG, resized for its slot and stripped of metadata.
 - **Caching.** Hashed build assets are cached for a year as `immutable`.
   Images use `stale-while-revalidate`.
-- **Fonts.** Font servers are preconnected, stylesheets preloaded, and
-  `font-display: swap` stops text from staying invisible while fonts load.
+- **Fonts.** Self-hosted, preloaded, and `font-display: swap` stops text from
+  staying invisible while they load.
 
 ## SEO
 
@@ -135,8 +136,8 @@ utilities, so the whole site shares one visual system.
 - **HTTP headers.** HSTS, `X-Content-Type-Options`, `X-Frame-Options`,
   `Referrer-Policy` and a strict `Permissions-Policy`. The admin area is also
   kept out of search engines.
-- **Privacy by default.** No analytics, trackers or third-party cookies, so
-  no cookie banner is needed.
+- **Third parties.** Google Tag Manager is the only third-party script. It
+  loads only after the visitor accepts it in the cookie banner.
 
 ## Project structure
 
@@ -162,6 +163,8 @@ Requires Node.js 22.12 or newer.
 npm install
 npm run dev      # http://localhost:4321
 npm run build    # production build
+npm run typecheck
+npm test         # booking rules, redirects, translations, database permissions
 ```
 
 Environment variables are listed in [`.env.example`](.env.example).

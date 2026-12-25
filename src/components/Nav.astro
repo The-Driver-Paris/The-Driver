@@ -3,7 +3,7 @@ import { t, LOCALES, pathForRoute } from '../i18n';
 
 interface Props {
   locale: 'fr' | 'en' | 'es' | 'it';
-  routeKey?: 'home' | 'disneyland' | 'parisTransfer' | 'parisChauffeur' | 'blog' | 'fleet' | 'rates' | 'childSeats' | 'faqContact' | 'thankYou';
+  routeKey?: 'home' | 'disneyland' | 'parisTransfer' | 'parisChauffeur' | 'blog' | 'fleet' | 'rates' | 'childSeats' | 'faqContact' | 'thankYou' | 'legalNotice' | 'terms' | 'privacy';
 }
 
 const { locale, routeKey = 'home' } = Astro.props;
@@ -50,7 +50,7 @@ const currentLocale = t(locale);
       <span class="brand-mark" aria-hidden="true"></span>
     </a>
 
-    <ul class="hidden md:flex items-center gap-8 text-[14px] font-medium">
+    <ul class="hidden lg:flex items-center gap-6 xl:gap-8 whitespace-nowrap text-[14px] font-medium">
       <li>
         <a class:list={['nav-link', routeKey === 'home' && 'is-active']} href={homeHref}>
           {strings.nav.home}
@@ -92,7 +92,7 @@ const currentLocale = t(locale);
           data-lang-trigger
           aria-haspopup="menu"
           aria-expanded="false"
-          aria-label="Switch language"
+          aria-label={`${locale.toUpperCase()} — Switch language`}
         >
           <span class="lang-trigger-flag" aria-hidden="true">{currentLocale.flag ?? ''}</span>
           <span class="lang-trigger-code">{locale.toUpperCase()}</span>
@@ -144,7 +144,7 @@ const currentLocale = t(locale);
 
       <button
         type="button"
-        class="md:hidden nav-hamburger h-10 w-10 inline-flex items-center justify-center rounded-full"
+        class="lg:hidden nav-hamburger h-10 w-10 inline-flex items-center justify-center rounded-full"
         data-nav-toggle
         aria-label="Menu"
         aria-expanded="false"
@@ -158,7 +158,7 @@ const currentLocale = t(locale);
     </div>
   </nav>
 
-  <div id="nav-drawer" class="nav-drawer md:hidden" data-nav-drawer aria-hidden="true">
+  <div id="nav-drawer" class="nav-drawer lg:hidden" data-nav-drawer aria-hidden="true" inert>
     <div class="nav-drawer-inner">
       <ul class="page-x py-6 space-y-1">
         <li>
@@ -568,6 +568,7 @@ const currentLocale = t(locale);
         drawer.dataset.open = String(open);
         toggle.setAttribute('aria-expanded', String(open));
         drawer.setAttribute('aria-hidden', String(!open));
+        drawer.inert = !open; // closed links must not take keyboard focus
         document.body.style.overflow = open ? 'hidden' : '';
       };
       toggle.addEventListener('click', () => setOpen(drawer.dataset.open !== 'true'));

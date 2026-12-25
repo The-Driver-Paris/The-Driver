@@ -54,6 +54,7 @@ const configBlob = {
   // `?lang=` query param tells the page which locale to render; pre-paint
   // inline script in BookingThankYou reads it and swaps in the matching block.
   thankYouPath: `${pathForRoute('thankYou', locale)}?lang=${locale}`,
+  submitError: f.submit.error,
 };
 
 // Country codes — France default, then EU, then UK/US/CA, then Gulf/NA,
@@ -730,6 +731,7 @@ function isoToFlag(iso: string): string {
     workerUrl: string;
     whatsapp: string;
     thankYouPath: string;
+    submitError: string;
   };
 
   // Mirror of src/utils/pricing.js — the inline form script can't import
@@ -1210,8 +1212,9 @@ function isoToFlag(iso: string): string {
         // visible until the navigation kicks off so users can't double-submit.
         window.location.assign(cfg.thankYouPath);
         return;
-      } catch (err) {
-        errorEl.textContent = (err as Error).message || 'Submission failed.';
+      } catch {
+        // The server's own message is technical and in English.
+        errorEl.textContent = cfg.submitError;
         errorEl.classList.remove('hidden');
         submitBtn.disabled = false;
         submitSpinner.classList.add('hidden');

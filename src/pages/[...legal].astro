@@ -1,0 +1,44 @@
+---
+// Legal notice, terms and privacy policy in the four languages (12 pages).
+// Texts: src/i18n/legal/. Company details: src/config/business.ts.
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { pathForRoute } from '../i18n';
+import { LEGAL_KEYS, LEGAL_TEXTS, legalPage, type LegalKey, type Locale } from '../lib/legal';
+
+export const getStaticPaths = (() =>
+  LEGAL_KEYS.flatMap((key) =>
+    (Object.keys(LEGAL_TEXTS) as Locale[]).map((locale) => ({
+      params: { legal: pathForRoute(key, locale).replace(/^\/|\/$/g, '') },
+      props: { key, locale },
+    })),
+  )) satisfies GetStaticPaths;
+
+interface Props { key: LegalKey; locale: Locale }
+const { key, locale } = Astro.props;
+const page = legalPage(key, locale);
+---
+
+<BaseLayout locale={locale} routeKey={key} title={`${page.title} — Driver Services`} description={page.description} noindex>
+  <article class="legal page-x mx-auto max-w-[760px] section-y">
+    <h1 class="h2 text-balance">{page.title}</h1>
+    <p class="legal-date">{page.updated}</p>
+    {page.sections.map((s) => (
+      <section>
+        <h2>{s.h}</h2>
+        {s.blocks.map((b) => b.list
+          ? <ul>{b.items.map((i) => <li>{i}</li>)}</ul>
+          : <p>{b.items[0]}</p>)}
+      </section>
+    ))}
+  </article>
+</BaseLayout>
+
+<style>
+  .legal { font-size: 16px; line-height: 1.7; color: color-mix(in oklab, var(--color-ink) 88%, transparent); overflow-wrap: anywhere; }
+  .legal-date { margin: 12px 0 0; font-size: 14px; color: var(--color-graphite); }
+  .legal h2 { font-family: var(--font-display); font-weight: 500; font-size: 22px; line-height: 1.25; margin: 34px 0 10px; color: var(--color-ink); }
+  .legal p { margin: 0 0 12px; }
+  .legal ul { list-style: disc; margin: 0 0 12px; padding-inline-start: 22px; }
+  .legal li { margin: 4px 0; }
+</style>

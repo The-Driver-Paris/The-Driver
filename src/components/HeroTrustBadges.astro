@@ -21,9 +21,9 @@ const ratingScore = locale === 'en' ? '5.0' : '5,0';
     target="_blank"
     rel="noopener noreferrer"
     class="trust-badge trust-badge--google"
-    aria-label={hero.trustBadges?.googleAriaLabel ?? 'Google Reviews'}
+    title={hero.trustBadges.googleAriaLabel}
   >
-    <img src="/google-g.svg" alt="Google" class="trust-badge-logo" width="28" height="28" loading="eager" decoding="async" />
+    <img src="/google-g.svg" alt="" class="trust-badge-logo" width="28" height="28" loading="eager" decoding="async" />
     <span class="trust-badge-content">
       <span class="trust-badge-rating">
         <span class="rating-number">{ratingScore}</span>
@@ -37,9 +37,9 @@ const ratingScore = locale === 'en' ? '5.0' : '5,0';
     target="_blank"
     rel="noopener noreferrer"
     class="trust-badge trust-badge--tripadvisor"
-    aria-label={hero.trustBadges?.tripadvisorAriaLabel ?? 'TripAdvisor'}
+    title={hero.trustBadges.tripadvisorAriaLabel}
   >
-    <img src="/tripadvisor.png" alt="TripAdvisor" class="trust-badge-logo" width="28" height="28" loading="lazy" decoding="async" />
+    <img src="/tripadvisor.png" alt="" class="trust-badge-logo" width="28" height="28" loading="lazy" decoding="async" />
     <span class="trust-badge-content">
       <span class="trust-badge-rating">
         <span class="rating-number">{ratingScore}</span>
@@ -88,6 +88,7 @@ const ratingScore = locale === 'en' ? '5.0' : '5,0';
     .trust-badge-label { font-size: 10px; line-height: 1.2; }
   }
 
+  .trust-badge-logo { object-fit: cover; }
   .trust-badge {
     display: inline-flex;
     align-items: center;

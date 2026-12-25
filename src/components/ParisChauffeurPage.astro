@@ -1,16 +1,19 @@
 ---
 import { pathForRoute } from '../i18n';
 import { parisChauffeurData } from '../utils/parisPages.js';
+import type { PageCopy } from '../lib/pageContent';
 import Icon from './Icon.astro';
 import PageCloseCTA from './PageCloseCTA.astro';
 
 interface Props {
   locale: 'fr' | 'en' | 'es' | 'it';
+  /** Page text with the dashboard's edits applied (lib/pageContent.ts). */
+  copy: PageCopy<'parisChauffeur'>;
 }
 
-const { locale } = Astro.props;
-const { d } = parisChauffeurData(locale);
-const { faqItems } = parisChauffeurData(locale);
+const { locale, copy } = Astro.props;
+const { d } = parisChauffeurData(locale, copy);
+const { faqItems } = parisChauffeurData(locale, copy);
 
 const homePath = pathForRoute('home', locale);
 const homeBooking = `${homePath}#booking-form`;
@@ -86,7 +89,7 @@ const WA_SVG =
       <p class="body-lg mt-3 pc-head-sub">{d.itineraries.sub}</p>
     </div>
     <ul class="pc-itin-grid" data-reveal data-reveal-delay="1">
-      {d.itineraries.items.map((it: any) => (
+      {d.itineraries.items.map((it) => (
         <li class="pc-itin-card">
           <p class="pc-itin-dur">{it.duration}</p>
           <h3 class="pc-itin-title">{it.title}</h3>
@@ -105,7 +108,7 @@ const WA_SVG =
       <h2 id="pc-inc-h" class="h2 text-balance">{d.included.heading}</h2>
     </div>
     <ul class="pc-inc-grid" data-reveal data-reveal-delay="1">
-      {d.included.items.map((item: any) => (
+      {d.included.items.map((item) => (
         <li class="pc-inc-card">
           <span class="pc-inc-icon" aria-hidden="true"><Icon name={item.icon} size={22} strokeWidth={1.6} /></span>
           <h3 class="pc-inc-title">{item.title}</h3>
@@ -128,7 +131,7 @@ const WA_SVG =
       {[
         { img: 'tesla', data: d.vehicles.car },
         { img: 'vito', data: d.vehicles.van },
-      ].map((v: any) => (
+      ].map((v) => (
         <article class="pc-veh-card">
           <div class="pc-veh-media">
             <picture>
@@ -158,7 +161,7 @@ const WA_SVG =
       <h2 id="pc-how-h" class="h2 text-balance">{d.how.heading}</h2>
     </div>
     <ol class="pc-how-grid" data-reveal data-reveal-delay="1">
-      {d.how.steps.map((step: any, i: number) => (
+      {d.how.steps.map((step, i) => (
         <li class="pc-how-step">
           <span class="pc-how-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3 class="pc-how-title">{step.title}</h3>
@@ -183,7 +186,7 @@ const WA_SVG =
       <h2 id="pc-faq-h" class="h2 text-balance">{d.faq.heading}</h2>
     </header>
     <ul class="pc-faq-list mt-10 md:mt-14">
-      {faqItems.map((item: any, i: number) => (
+      {faqItems.map((item, i) => (
         <li class="pc-faq-row" data-reveal data-reveal-delay={String((i % 4) + 1)}>
           <details class="pc-faq-item">
             <summary class="pc-faq-summary">

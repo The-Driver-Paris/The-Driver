@@ -35,6 +35,12 @@ function interpolate(value) {
 // string tree each time would be wasted work.
 const RESOLVED = {};
 
+/**
+ * All texts of one language. Typed from the English file: every language has
+ * the same keys (checked by tests/content.test.ts).
+ * @param {string} locale
+ * @returns {typeof en}
+ */
 export function t(locale) {
   const key = STRINGS[locale] ? locale : DEFAULT_LOCALE;
   RESOLVED[key] ??= interpolate(STRINGS[key]);

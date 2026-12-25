@@ -90,9 +90,9 @@
       "flightPlaceholder": "ex. AF1234",
       "trainNumber": "Numéro de train",
       "trainPlaceholder": "ex. TGV 8345",
-      "stationLabel": "Quelle gare ?",
+      "stationLabel": "Quelle gare ?",
       "stationPlaceholder": "Choisissez une gare",
-      "stationSheetTitle": "Quelle gare ?",
+      "stationSheetTitle": "Quelle gare ?",
       "stationError": "Précisez votre gare",
       "pickupAddress": "Adresse, hôtel ou monument de départ",
       "pickupAddressPlaceholder": "ex. Tour Eiffel, ou 15 rue de Rivoli, 75001 Paris",
@@ -150,14 +150,15 @@
       "vehicleOrSimilar": "ou similaire"
     },
     "submit": {
-      "cta": "Confirmer ma réservation"
+      "cta": "Confirmer ma réservation",
+      "error": "Votre réservation n’a pas pu être envoyée. Réessayez, ou réservez sur WhatsApp : +33 6 34 30 12 92"
     },
     "success": {
       "title": "Réservation envoyée.",
-      "body": "Réservation envoyée avec succès ! Vérifiez votre boîte mail (et le dossier spam). Vous pouvez aussi nous écrire sur WhatsApp : +33 6 34 30 12 92"
+      "body": "Réservation envoyée avec succès ! Vérifiez votre boîte mail (et le dossier spam). Vous pouvez aussi nous écrire sur WhatsApp : +33 6 34 30 12 92"
     },
     "whatsapp": {
-      "prompt": "Préférez WhatsApp ?",
+      "prompt": "Préférez WhatsApp ?",
       "cta": "Demander un devis rapide"
     }
   },
@@ -220,7 +221,7 @@
       "hourly": "Tour de Paris à l'heure",
       "hourlyPrice": "{hourlyRate}€ / heure"
     },
-    "otherPrompt": "Autre destination ?",
+    "otherPrompt": "Autre destination ?",
     "otherCta": "WhatsApp-nous"
   },
   "fleet": {
@@ -238,7 +239,7 @@
         "Climatisation",
         "Eau offerte"
       ],
-      "bestForHeading": "Idéale pour :",
+      "bestForHeading": "Idéale pour :",
       "bestFor": [
         "Couples et voyageurs solo",
         "Voyages d'affaires",
@@ -257,7 +258,7 @@
         "Climatisation",
         "Espace pour 8"
       ],
-      "bestForHeading": "Idéal pour :",
+      "bestForHeading": "Idéal pour :",
       "bestFor": [
         "Familles de 4 à 8 personnes",
         "Groupes d'amis",
@@ -267,7 +268,7 @@
     },
     "cta": "Réserver cette voiture",
     "combine": {
-      "heading": "Plus de 8 passagers ? On combine.",
+      "heading": "Plus de 8 passagers ? On combine.",
       "examples": [
         {
           "pax": "12 personnes",
@@ -303,7 +304,7 @@
         "Itinéraire libre"
       ],
       "cta": "Réserver à l'heure",
-      "whatsappMessage": "Bonjour, je souhaiterais une mise à disposition à l'heure à Paris. Pouvez-vous me communiquer vos disponibilités ?"
+      "whatsappMessage": "Bonjour, je souhaiterais une mise à disposition à l'heure à Paris. Pouvez-vous me communiquer vos disponibilités ?"
     },
     "longDistance": {
       "eyebrow": "LONGUE DISTANCE",
@@ -341,30 +342,30 @@
   "faq": {
     "eyebrow": "QUESTIONS FRÉQUENTES",
     "heading": "Tout ce que demandent nos voyageurs.",
-    "subPrefix": "Une question pas couverte ici ?",
+    "subPrefix": "Une question pas couverte ici ?",
     "subCta": "WhatsApp-nous",
     "items": [
       {
-        "q": "Que se passe-t-il si mon vol est en retard ?",
+        "q": "Que se passe-t-il si mon vol est en retard ?",
         "a": "On suit votre vol en temps réel. Votre chauffeur vous attend jusqu'à 60 minutes après l'atterrissage, sans frais supplémentaires."
       },
       {
-        "q": "Où je retrouve mon chauffeur à l'aéroport ?",
+        "q": "Où je retrouve mon chauffeur à l'aéroport ?",
         "a": "Dans le hall des arrivées, avec une pancarte à votre nom. On vous envoie sa photo et son numéro WhatsApp 24h avant votre trajet."
       },
       {
-        "q": "Comment je paie ?",
+        "q": "Comment je paie ?",
         "a": "En espèces ou par carte, directement au chauffeur à l'arrivée. Aucun acompte requis. Un acompte est possible pour bloquer la remise aller-retour."
       },
       {
-        "q": "Et si on est plus de 8 personnes ?",
+        "q": "Et si on est plus de 8 personnes ?",
         "a": "Pas de problème. On combine plusieurs véhicules. 11 passagers = 2 vans. Prix par véhicule, sans surprise."
       }
     ],
     "seeAll": "Voir toutes les questions"
   },
   "finalCta": {
-    "eyebrow": "PRÊT ?",
+    "eyebrow": "PRÊT ?",
     "heading": "On part quand vous voulez.",
     "sub": "Choisissez votre trajet. Obtenez votre prix en 10 secondes.",
     "primary": "Réserver maintenant",
@@ -531,9 +532,7 @@
     },
     "legalLine": {
       "siretLabel": "SIRET",
-      "siretValue": "—",
-      "licenseLabel": "Licence VTC",
-      "licenseValue": "—"
+      "licenseLabel": "Licence VTC"
     }
   },
   "pages": {
@@ -578,7 +577,7 @@
           "Zone bagages séparée dans le coffre",
           "Connexion Bluetooth sur demande"
         ],
-        "bestForHeading": "Idéale pour :",
+        "bestForHeading": "Idéale pour :",
         "bestFor": [
           "Couples et voyageurs solo",
           "Voyages d'affaires",
@@ -617,7 +616,7 @@
           "Chargeurs USB",
           "Porte latérale coulissante — accès facile"
         ],
-        "bestForHeading": "Idéal pour :",
+        "bestForHeading": "Idéal pour :",
         "bestFor": [
           "Familles de 4 à 8 personnes",
           "Groupes d'amis",
@@ -628,7 +627,7 @@
       },
       "groups": {
         "eyebrow": "GROUPES",
-        "heading": "Plus de 8 personnes ? On s'adapte.",
+        "heading": "Plus de 8 personnes ? On s'adapte.",
         "sub": "Pas besoin de contacter plusieurs taxis. On combine nos véhicules, mêmes prix fixes par voiture.",
         "combos": [
           {
@@ -681,7 +680,7 @@
         ]
       },
       "finalCta": {
-        "heading": "Prêt à réserver votre véhicule ?",
+        "heading": "Prêt à réserver votre véhicule ?",
         "sub": "Choisissez votre trajet et le bon véhicule s'adapte automatiquement.",
         "primary": "Obtenir mon prix",
         "orText": "ou",
@@ -709,7 +708,7 @@
       "grid": {
         "eyebrow": "GRILLE COMPLÈTE",
         "heading": "Tous nos trajets, tous nos prix.",
-        "sub": "Prix par trajet, selon le nombre de passagers. Aller-retour : remise de {roundTripDiscount} % si paiement à l'avance.",
+        "sub": "Prix par trajet, selon le nombre de passagers. Aller-retour : remise de {roundTripDiscount} % si paiement à l'avance.",
         "fromLabel": "Depuis",
         "routeHeader": "Trajet",
         "paxUnit": "personnes",
@@ -717,7 +716,7 @@
         "legendVan": "4–8 — Van",
         "legendCombo": "12+ — Combinaison",
         "unpriced": "Sur devis",
-        "footnotePrefix": "Prix en euros, par trajet, selon le nombre de passagers. Aller simple. Aller-retour : −{roundTripDiscount} % si payé à l'avance. Trajets non listés ou longue distance :",
+        "footnotePrefix": "Prix en euros, par trajet, selon le nombre de passagers. Aller simple. Aller-retour : −{roundTripDiscount} % si payé à l'avance. Trajets non listés ou longue distance :",
         "footnoteCta": "nous contacter",
         "footnoteSuffix": " pour un devis."
       },
@@ -804,7 +803,7 @@
         ]
       },
       "finalCta": {
-        "heading": "Prêt à partir ?",
+        "heading": "Prêt à partir ?",
         "sub": "Choisissez votre trajet et recevez votre prix exact.",
         "primary": "Réserver maintenant",
         "secondaryPrefix": "ou",
@@ -814,7 +813,7 @@
     "faqContact": {
       "hero": {
         "eyebrow": "AIDE & CONTACT",
-        "heading": "Une question ? On répond vite.",
+        "heading": "Une question ? On répond vite.",
         "sub": "Par WhatsApp pour les échanges rapides, par email pour les réservations formelles. Français, anglais, espagnol, italien — précisez votre langue."
       },
       "cards": {
@@ -879,23 +878,23 @@
             "title": "Avant votre trajet",
             "items": [
               {
-                "q": "Combien de temps à l'avance dois-je réserver ?",
+                "q": "Combien de temps à l'avance dois-je réserver ?",
                 "a": "Idéalement 24 heures. Demandes urgentes acceptées selon disponibilité — WhatsApp pour réponse immédiate."
               },
               {
-                "q": "Puis-je modifier ou annuler ma réservation ?",
+                "q": "Puis-je modifier ou annuler ma réservation ?",
                 "a": "Oui, sans frais jusqu'à 24 h avant. WhatsApp ou email — on ajuste tout de suite."
               },
               {
-                "q": "Comment je paie ?",
+                "q": "Comment je paie ?",
                 "a": "Espèces ou carte au chauffeur à l'arrivée. Aucun acompte requis par défaut."
               },
               {
-                "q": "Y a-t-il un acompte ?",
+                "q": "Y a-t-il un acompte ?",
                 "a": "Non par défaut. Acompte optionnel pour bloquer la remise aller-retour."
               },
               {
-                "q": "Puis-je payer par carte ?",
+                "q": "Puis-je payer par carte ?",
                 "a": "Oui. Visa, Mastercard, Amex — terminal dans chaque véhicule."
               }
             ]
@@ -904,20 +903,20 @@
             "title": "À l'aéroport",
             "items": [
               {
-                "q": "Où m'attend mon chauffeur ?",
+                "q": "Où m'attend mon chauffeur ?",
                 "a": "Hall des arrivées, après la douane, pancarte à votre nom. Photo et numéro WhatsApp envoyés 24 h avant."
               },
               {
-                "q": "Que se passe-t-il si mon vol est en retard ?",
+                "q": "Que se passe-t-il si mon vol est en retard ?",
                 "a": "On suit votre vol. Attente gratuite jusqu'à 60 minutes après atterrissage effectif."
               },
               {
-                "q": "Que faire si je ne trouve pas mon chauffeur ?",
+                "q": "Que faire si je ne trouve pas mon chauffeur ?",
                 "a": "Appel ou WhatsApp au +33 6 34 30 12 92. On vous localise immédiatement."
               },
               {
-                "q": "Et si j'ai plus de bagages que prévu ?",
-                "a": "Pour la Tesla : 3 grosses valises ou 2 grosses + 2 petites maximum. Si vous avez plus de bagages, demandez directement un van."
+                "q": "Et si j'ai plus de bagages que prévu ?",
+                "a": "Pour la Tesla : 3 grosses valises ou 2 grosses + 2 petites maximum. Si vous avez plus de bagages, demandez directement un van."
               }
             ]
           },
@@ -925,19 +924,19 @@
             "title": "Pendant le trajet",
             "items": [
               {
-                "q": "Peut-on faire un arrêt en route ?",
+                "q": "Peut-on faire un arrêt en route ?",
                 "a": "Oui. Prix confirmé par WhatsApp selon le détour. Arrêt court souvent offert."
               },
               {
-                "q": "Puis-je changer la destination en cours de route ?",
+                "q": "Puis-je changer la destination en cours de route ?",
                 "a": "Oui si raisonnable. Le chauffeur ajuste le tarif avec vous."
               },
               {
-                "q": "Y a-t-il du wifi et des chargeurs ?",
+                "q": "Y a-t-il du wifi et des chargeurs ?",
                 "a": "Chargeurs USB dans tous les véhicules. Wifi disponible sur demande dans la Tesla."
               },
               {
-                "q": "Peut-on fumer dans la voiture ?",
+                "q": "Peut-on fumer dans la voiture ?",
                 "a": "Non, véhicules 100 % non-fumeur, vapoteuses incluses."
               }
             ]
@@ -946,19 +945,19 @@
             "title": "Demandes spéciales",
             "items": [
               {
-                "q": "Vous avez des sièges enfants ?",
+                "q": "Vous avez des sièges enfants ?",
                 "a": "Oui, gratuits. Cosy bébé (0–1 an), siège enfant (1–3 ans), réhausseur (3–10 ans). Précisez les âges."
               },
               {
-                "q": "Peut-on voyager avec un animal ?",
+                "q": "Peut-on voyager avec un animal ?",
                 "a": "Petits chiens en cage ou sac de transport oui. WhatsApp pour plus gros animaux."
               },
               {
-                "q": "Proposez-vous des transferts PMR ?",
+                "q": "Proposez-vous des transferts PMR ?",
                 "a": "Oui. WhatsApp en précisant vos besoins — on adapte véhicule et assistance."
               },
               {
-                "q": "Puis-je réserver pour quelqu'un d'autre ?",
+                "q": "Puis-je réserver pour quelqu'un d'autre ?",
                 "a": "Oui. Indiquez nom et WhatsApp du passager à la réservation."
               }
             ]
@@ -967,15 +966,15 @@
             "title": "Prix et extras",
             "items": [
               {
-                "q": "Y a-t-il des suppléments de nuit ou week-end ?",
+                "q": "Y a-t-il des suppléments de nuit ou week-end ?",
                 "a": "Non. Prix fixes 24h/24, 7j/7."
               },
               {
-                "q": "Les péages sont-ils inclus ?",
+                "q": "Les péages sont-ils inclus ?",
                 "a": "Oui, tout inclus. Aucun frais à l'arrivée."
               },
               {
-                "q": "Et pour le pourboire ?",
+                "q": "Et pour le pourboire ?",
                 "a": "Jamais attendu. Toujours apprécié si le service vous a plu."
               }
             ]
@@ -983,7 +982,7 @@
         ]
       },
       "form": {
-        "eyebrow": "UNE AUTRE QUESTION ?",
+        "eyebrow": "UNE AUTRE QUESTION ?",
         "heading": "Écrivez-nous.",
         "sub": "Pour tout ce qui ne rentre pas ailleurs.",
         "fields": {
@@ -1005,11 +1004,11 @@
           "title": "Message envoyé.",
           "body": "On vous répond sous 1 heure."
         },
-        "error": "Problème d'envoi. Écrivez-nous directement :",
+        "error": "Problème d'envoi. Écrivez-nous directement :",
         "waFallback": "WhatsApp +33 6 34 30 12 92"
       },
       "nudge": {
-        "body": "Vous préférez parler tout de suite ?",
+        "body": "Vous préférez parler tout de suite ?",
         "cta": "Écrire sur WhatsApp"
       }
     }
@@ -1118,12 +1117,12 @@
     },
     "seo": {
       "title": "Taxi siège bébé Paris — Driver Services",
-      "description": "Service VTC pour familles à Paris : sièges bébé homologués gratuits (cosy, siège enfant, réhausseur). Chauffeur multilingue, prise en charge aéroports CDG, Orly, Beauvais."
+      "description": "Service VTC pour familles à Paris : sièges bébé homologués gratuits (cosy, siège enfant, réhausseur). Chauffeur multilingue, prise en charge aéroports CDG, Orly, Beauvais."
     }
   },
   "contactHero": {
     "eyebrow": "PARLONS-EN",
-    "title": "Une question ? Parlons-en directement.",
+    "title": "Une question ? Parlons-en directement.",
     "sub": "Réponse en 1h max via WhatsApp ou email. Disponible 24/7 pour vos réservations.",
     "channels": {
       "whatsapp": {
@@ -1161,7 +1160,7 @@
     "routes": {
       "eyebrow": "TRAJETS POPULAIRES",
       "heading": "Tous les accès à Disneyland Paris.",
-      "sub": "Un tarif fixe par véhicule — péages, taxes et bagages inclus. Les prix ci-dessous correspondent au tarif de départ pour une voiture privée (1 à 3 passagers) ; le tarif van couvre jusqu'à 8 personnes.",
+      "sub": "Un tarif fixe par véhicule — péages, taxes et bagages inclus. Les prix ci-dessous correspondent au tarif de départ pour une voiture privée (1 à 3 passagers) ; le tarif van couvre jusqu'à 8 personnes.",
       "fromLabel": "Voiture privée dès",
       "vanLabel": "Van (jusqu'à 8) dès",
       "timeLabel": "Trajet",
@@ -1174,7 +1173,7 @@
           "name": "Roissy-Charles de Gaulle (CDG) vers Disneyland Paris",
           "time": "45–55 min",
           "distance": "46 km",
-          "blurb": "Notre trajet le plus réservé. Votre chauffeur vous accueille dans le hall d'arrivée avec une pancarte à votre nom et suit votre vol : un retard ne vous coûte rien."
+          "blurb": "Notre trajet le plus réservé. Votre chauffeur vous accueille dans le hall d'arrivée avec une pancarte à votre nom et suit votre vol : un retard ne vous coûte rien."
         },
         {
           "from": "Orly",
@@ -1246,7 +1245,7 @@
         "capacity": "4 à 8 passagers · jusqu'à 8 valises",
         "body": "Le bon choix avec une poussette, plusieurs enfants ou beaucoup de bagages. Sièges individuels, coffre séparé."
       },
-      "note": "Plus de 8 personnes ensemble ? Nous combinons plusieurs véhicules au même tarif par véhicule — indiquez-nous simplement la taille du groupe."
+      "note": "Plus de 8 personnes ensemble ? Nous combinons plusieurs véhicules au même tarif par véhicule — indiquez-nous simplement la taille du groupe."
     },
     "how": {
       "eyebrow": "COMMENT ÇA MARCHE",
@@ -1275,40 +1274,40 @@
       "heading": "Les questions des familles.",
       "items": [
         {
-          "q": "Combien coûte un transfert privé de CDG à Disneyland Paris ?",
+          "q": "Combien coûte un transfert privé de CDG à Disneyland Paris ?",
           "a": "Une voiture privée pour 1 à 3 passagers démarre à {priceCarCdg} €, et un van pour 8 personnes maximum à {priceVanCdg} €, l'aller simple. C'est un prix fixe par véhicule — péages, taxes et bagages inclus, rien à ajouter à l'arrivée."
         },
         {
-          "q": "Où exactement le chauffeur nous dépose-t-il à Disneyland Paris ?",
+          "q": "Où exactement le chauffeur nous dépose-t-il à Disneyland Paris ?",
           "a": "Directement à l'entrée de votre hôtel Disney, ou à la dépose autocars et taxis à côté de l'entrée du parc et du Disney Village. Indiquez votre hôtel à la réservation et le chauffeur vous amène à la porte."
         },
         {
-          "q": "Combien de temps dure le trajet de CDG à Disneyland Paris ?",
+          "q": "Combien de temps dure le trajet de CDG à Disneyland Paris ?",
           "a": "En général 45 à 55 minutes pour les 46 km par l'A104. Comptez 45 à 60 minutes depuis Orly, et environ 1 h 15 à 1 h 40 depuis Beauvais."
         },
         {
-          "q": "Fournissez-vous les sièges bébé et les réhausseurs ?",
+          "q": "Fournissez-vous les sièges bébé et les réhausseurs ?",
           "a": "Oui — coques, sièges bébé et réhausseurs, tous gratuits. Indiquez l'âge de chaque enfant à la réservation et le siège adapté est installé avant la prise en charge."
         },
         {
-          "q": "Que se passe-t-il si notre vol est retardé ?",
+          "q": "Que se passe-t-il si notre vol est retardé ?",
           "a": "Votre chauffeur suit le vol et ajuste l'heure de prise en charge. L'attente est offerte jusqu'à 60 minutes après l'atterrissage, et il n'y a aucun supplément pour une arrivée retardée ou en avance."
         },
         {
-          "q": "Pouvez-vous venir nous chercher à un hôtel Disney pour le retour ?",
+          "q": "Pouvez-vous venir nous chercher à un hôtel Disney pour le retour ?",
           "a": "Oui. Nous vous récupérons dans le hall de votre hôtel à Disneyland Paris pour le retour vers CDG, Orly, Beauvais ou Paris centre. Réservez l'aller-retour en une fois pour bénéficier de la remise."
         },
         {
-          "q": "Le prix est-il fixe, ou par personne ?",
+          "q": "Le prix est-il fixe, ou par personne ?",
           "a": "C'est un prix fixe par véhicule, convenu à la réservation — jamais par personne et jamais au compteur. Le tarif affiché est le tarif payé."
         },
         {
-          "q": "Combien de temps à l'avance faut-il réserver ?",
+          "q": "Combien de temps à l'avance faut-il réserver ?",
           "a": "24 heures ou plus, c'est l'idéal, surtout pendant les vacances scolaires. Les demandes de dernière minute sont acceptées selon les disponibilités — écrivez-nous sur WhatsApp pour une réponse rapide."
         },
         {
-          "q": "Comment régler ?",
-          "a": "En espèces ou par carte, directement au chauffeur à l'arrivée. Aucun prépaiement n'est exigé ; un acompte en ligne facultatif permet de verrouiller la remise aller-retour."
+          "q": "Comment régler ?",
+          "a": "En espèces ou par carte, directement au chauffeur à l'arrivée. Aucun prépaiement n'est exigé ; un acompte en ligne facultatif permet de verrouiller la remise aller-retour."
         }
       ]
     },
@@ -1336,18 +1335,18 @@
     "routes": {
       "eyebrow": "TRAJETS POPULAIRES",
       "heading": "Transferts aéroport de Paris, dans les deux sens.",
-      "sub": "Un tarif fixe par véhicule — péages, taxes et bagages inclus. Les prix ci-dessous correspondent au tarif de départ pour une voiture privée (1 à 3 passagers) ; le tarif van couvre jusqu'à 8 personnes.",
+      "sub": "Un tarif fixe par véhicule — péages, taxes et bagages inclus. Les prix ci-dessous correspondent au tarif de départ pour une voiture privée (1 à 3 passagers) ; le tarif van couvre jusqu'à 8 personnes.",
       "fromLabel": "Voiture privée dès",
       "vanLabel": "Van (jusqu'à 8) dès",
       "timeLabel": "Trajet",
       "distanceLabel": "Distance",
       "bookCta": "Réserver ce transfert",
       "items": [
-        { "from": "CDG", "to": "Paris", "name": "Roissy-Charles de Gaulle (CDG) vers Paris centre", "time": "45–70 min", "distance": "27 km", "blurb": "Accueil personnalisé dans le hall d'arrivée avec une pancarte à votre nom. Nous suivons votre vol : un atterrissage tardif ne vous coûte rien." },
+        { "from": "CDG", "to": "Paris", "name": "Roissy-Charles de Gaulle (CDG) vers Paris centre", "time": "45–70 min", "distance": "27 km", "blurb": "Accueil personnalisé dans le hall d'arrivée avec une pancarte à votre nom. Nous suivons votre vol : un atterrissage tardif ne vous coûte rien." },
         { "from": "Orly", "to": "Paris", "name": "Aéroport d'Orly (ORY) vers Paris centre", "time": "30–50 min", "distance": "18 km", "blurb": "Le trajet le plus rapide vers la ville. Directement à votre hôtel — sans Orlyval, sans changement de RER B." },
         { "from": "Beauvais", "to": "Paris", "name": "Aéroport de Beauvais (BVA) vers Paris centre", "time": "1 h 15 – 1 h 45", "distance": "85 km", "blurb": "Oubliez la navette vers la Porte Maillot. Une voiture privée vous conduit de porte à porte pour un tarif fixe." },
         { "from": "Paris", "to": "CDG", "name": "Paris centre vers Roissy-Charles de Gaulle (CDG)", "time": "45–70 min", "distance": "27 km", "blurb": "Prise en charge à votre hôtel ou appartement à l'heure que vous choisissez, avec une marge prévue pour l'enregistrement." },
-        { "from": "CDG", "to": "Orly", "name": "Entre les aéroports — CDG vers Orly", "time": "50–80 min", "distance": "50 km", "blurb": "Une correspondance serrée entre deux vols ? Nous gérons le transfert d'aéroport à aéroport avec vos bagages." }
+        { "from": "CDG", "to": "Orly", "name": "Entre les aéroports — CDG vers Orly", "time": "50–80 min", "distance": "50 km", "blurb": "Une correspondance serrée entre deux vols ? Nous gérons le transfert d'aéroport à aéroport avec vos bagages." }
       ]
     },
     "included": {
@@ -1367,7 +1366,7 @@
       "sub": "Choisissez selon la taille du groupe — le bon véhicule est attribué automatiquement à la réservation.",
       "car": { "label": "VOITURE PRIVÉE", "model": "Tesla Model Y", "capacity": "1 à 3 passagers · 3 valises", "body": "Idéale pour un couple, un voyageur seul ou un déplacement professionnel. Silencieuse, 100 % électrique." },
       "van": { "label": "VAN FAMILIAL", "model": "Mercedes Vito / Renault Trafic", "capacity": "4 à 8 passagers · jusqu'à 8 valises", "body": "Pour les familles, les groupes ou beaucoup de bagages. Sièges individuels, coffre séparé." },
-      "note": "Plus de 8 personnes ensemble ? Nous combinons plusieurs véhicules au même tarif par véhicule."
+      "note": "Plus de 8 personnes ensemble ? Nous combinons plusieurs véhicules au même tarif par véhicule."
     },
     "how": {
       "eyebrow": "COMMENT ÇA MARCHE",
@@ -1380,21 +1379,21 @@
       ]
     },
     "crosslinks": {
-      "disneyland": "En route pour les parcs ? Voir nos transferts Disneyland Paris",
-      "chauffeur": "Vous restez quelques jours ? Réservez un chauffeur à l'heure"
+      "disneyland": "En route pour les parcs ? Voir nos transferts Disneyland Paris",
+      "chauffeur": "Vous restez quelques jours ? Réservez un chauffeur à l'heure"
     },
     "faq": {
       "eyebrow": "FAQ TRANSFERT PARIS",
       "heading": "Les questions des voyageurs.",
       "items": [
-        { "q": "Combien coûte un taxi de CDG au centre de Paris ?", "a": "Notre transfert privé de Roissy-Charles de Gaulle au centre de Paris est à prix fixe : {priceCarCdg} € pour une voiture (1 à 3 passagers) et {priceVanCdg} € pour un van (jusqu'à 8), l'aller simple. Il est convenu à la réservation — péages et taxes inclus, sans compteur." },
-        { "q": "Où le chauffeur m'attend-il à l'aéroport ?", "a": "Dans le hall d'arrivée, après la douane et la récupération des bagages, avec une pancarte à votre nom. Vous recevez sa photo et son numéro 24 heures avant le trajet." },
-        { "q": "Que se passe-t-il si mon vol est retardé ?", "a": "Nous suivons le vol et ajustons. L'attente est offerte jusqu'à 60 minutes après l'atterrissage, sans supplément pour une arrivée retardée ou en avance." },
-        { "q": "Combien de temps dure le transfert ?", "a": "Roissy-Charles de Gaulle vers le centre de Paris prend en général 45 à 70 minutes selon le trafic, Orly 30 à 50 minutes, et Beauvais 1 h 15 à 1 h 45." },
-        { "q": "Le prix est-il par personne ou par véhicule ?", "a": "Par véhicule — le tarif couvre tous les passagers, dans la limite de la capacité. Jamais par personne, jamais au compteur." },
-        { "q": "Pouvez-vous assurer des prises en charge très tôt ou tard le soir ?", "a": "Oui. Le service fonctionne 24/7 au même tarif fixe — aucun supplément de nuit ou de week-end." },
-        { "q": "Comment régler ?", "a": "En espèces ou par carte, au chauffeur à l'arrivée. Aucun prépaiement exigé ; un acompte en ligne facultatif permet de bénéficier de la remise aller-retour." },
-        { "q": "Combien de temps à l'avance faut-il réserver ?", "a": "24 heures ou plus, c'est l'idéal. Les demandes de dernière minute sont acceptées selon les disponibilités — WhatsApp est le moyen le plus rapide de nous joindre." }
+        { "q": "Combien coûte un taxi de CDG au centre de Paris ?", "a": "Notre transfert privé de Roissy-Charles de Gaulle au centre de Paris est à prix fixe : {priceCarCdg} € pour une voiture (1 à 3 passagers) et {priceVanCdg} € pour un van (jusqu'à 8), l'aller simple. Il est convenu à la réservation — péages et taxes inclus, sans compteur." },
+        { "q": "Où le chauffeur m'attend-il à l'aéroport ?", "a": "Dans le hall d'arrivée, après la douane et la récupération des bagages, avec une pancarte à votre nom. Vous recevez sa photo et son numéro 24 heures avant le trajet." },
+        { "q": "Que se passe-t-il si mon vol est retardé ?", "a": "Nous suivons le vol et ajustons. L'attente est offerte jusqu'à 60 minutes après l'atterrissage, sans supplément pour une arrivée retardée ou en avance." },
+        { "q": "Combien de temps dure le transfert ?", "a": "Roissy-Charles de Gaulle vers le centre de Paris prend en général 45 à 70 minutes selon le trafic, Orly 30 à 50 minutes, et Beauvais 1 h 15 à 1 h 45." },
+        { "q": "Le prix est-il par personne ou par véhicule ?", "a": "Par véhicule — le tarif couvre tous les passagers, dans la limite de la capacité. Jamais par personne, jamais au compteur." },
+        { "q": "Pouvez-vous assurer des prises en charge très tôt ou tard le soir ?", "a": "Oui. Le service fonctionne 24/7 au même tarif fixe — aucun supplément de nuit ou de week-end." },
+        { "q": "Comment régler ?", "a": "En espèces ou par carte, au chauffeur à l'arrivée. Aucun prépaiement exigé ; un acompte en ligne facultatif permet de bénéficier de la remise aller-retour." },
+        { "q": "Combien de temps à l'avance faut-il réserver ?", "a": "24 heures ou plus, c'est l'idéal. Les demandes de dernière minute sont acceptées selon les disponibilités — WhatsApp est le moyen le plus rapide de nous joindre." }
       ]
     },
     "finalCta": {
@@ -1417,7 +1416,7 @@
       "pills": ["Dès {hourlyRate} € / heure", "3 heures minimum", "Chauffeur anglophone", "Partout en Île-de-France"],
       "primaryCta": "Vérifier les disponibilités",
       "secondaryCta": "Organiser sur WhatsApp",
-      "whatsappMessage": "Bonjour, je souhaite réserver un chauffeur à l'heure à Paris. Voici en gros ce que j'ai en tête :"
+      "whatsappMessage": "Bonjour, je souhaite réserver un chauffeur à l'heure à Paris. Voici en gros ce que j'ai en tête :"
     },
     "rate": {
       "eyebrow": "LE TARIF",
@@ -1443,7 +1442,7 @@
       "heading": "Un chauffeur pour la journée, pas un compteur de taxi.",
       "items": [
         { "icon": "user-check", "title": "Un chauffeur dédié", "body": "Le même chauffeur anglophone pour toute la réservation. Il assimile le programme et s'y adapte." },
-        { "icon": "clock", "title": "Attente et conduite", "body": "La voiture reste avec vous. Arrêtez-vous pour déjeuner, un musée ou une boutique : le chauffeur est là à votre sortie." },
+        { "icon": "clock", "title": "Attente et conduite", "body": "La voiture reste avec vous. Arrêtez-vous pour déjeuner, un musée ou une boutique : le chauffeur est là à votre sortie." },
         { "icon": "map-pin", "title": "Votre itinéraire, flexible", "body": "Ajoutez un arrêt, supprimez-en un, changez l'ordre. Le programme est à vous, modifiable pendant la journée." },
         { "icon": "baby", "title": "Prêt pour les familles", "body": "Sièges bébé et réhausseurs offerts, de la place pour les poussettes et le shopping dans le van." }
       ]
@@ -1454,7 +1453,7 @@
       "sub": "Même tarif horaire pour les deux — choisissez selon votre nombre.",
       "car": { "label": "VOITURE PRIVÉE", "model": "Tesla Model Y", "capacity": "1 à 3 passagers", "body": "Idéale pour un couple ou une petite famille qui explore la ville." },
       "van": { "label": "VAN FAMILIAL", "model": "Mercedes Vito / Renault Trafic", "capacity": "4 à 8 passagers", "body": "Pour une famille ou un groupe qui veut rester ensemble toute la journée." },
-      "note": "Groupe plus important ? Nous pouvons ajouter un second véhicule avec son propre chauffeur."
+      "note": "Groupe plus important ? Nous pouvons ajouter un second véhicule avec son propre chauffeur."
     },
     "how": {
       "eyebrow": "COMMENT ÇA MARCHE",
@@ -1467,19 +1466,19 @@
       ]
     },
     "crosslinks": {
-      "transfer": "Juste un trajet aéroport ? Voir les transferts aéroport de Paris",
-      "disneyland": "Direction les parcs ? Voir les transferts Disneyland Paris"
+      "transfer": "Juste un trajet aéroport ? Voir les transferts aéroport de Paris",
+      "disneyland": "Direction les parcs ? Voir les transferts Disneyland Paris"
     },
     "faq": {
       "eyebrow": "FAQ CHAUFFEUR À L'HEURE",
       "heading": "Les questions avant de réserver.",
       "items": [
-        { "q": "Combien coûte un chauffeur privé à l'heure à Paris ?", "a": "{hourlyRate} € par heure, avec 3 heures minimum. Le carburant, les péages en Île-de-France et le temps d'attente du chauffeur sont inclus. Les excursions hors région (Champagne, Loire, Normandie) sont chiffrées à prix forfaitaire." },
-        { "q": "Y a-t-il une réservation minimum ?", "a": "Oui, 3 heures. Au-delà, vous réservez à l'heure, ou en demi-journée ou journée entière au même tarif." },
-        { "q": "Le chauffeur peut-il faire office de guide ?", "a": "Votre chauffeur connaît bien Paris et partagera ce qu'il sait en suggérant des arrêts, mais c'est un chauffeur, pas un guide agréé. Nous pouvons organiser un guide agréé sur demande." },
-        { "q": "Peut-on modifier le programme pendant la journée ?", "a": "Oui. Ajoutez ou retirez un arrêt, changez l'ordre, prolongez la réservation si l'emploi du temps du chauffeur le permet. C'est votre journée." },
-        { "q": "Les excursions hors de Paris coûtent-elles un supplément ?", "a": "Les longs trajets (Champagne, Giverny, Loire, Mont-Saint-Michel) sont chiffrés à prix forfaitaire selon la distance et la durée plutôt qu'au tarif horaire. Vous avez le prix avant de confirmer." },
-        { "q": "Comment régler ?", "a": "En espèces ou par carte, au chauffeur à la fin de la réservation. Aucun prépaiement exigé pour une réservation horaire standard." }
+        { "q": "Combien coûte un chauffeur privé à l'heure à Paris ?", "a": "{hourlyRate} € par heure, avec 3 heures minimum. Le carburant, les péages en Île-de-France et le temps d'attente du chauffeur sont inclus. Les excursions hors région (Champagne, Loire, Normandie) sont chiffrées à prix forfaitaire." },
+        { "q": "Y a-t-il une réservation minimum ?", "a": "Oui, 3 heures. Au-delà, vous réservez à l'heure, ou en demi-journée ou journée entière au même tarif." },
+        { "q": "Le chauffeur peut-il faire office de guide ?", "a": "Votre chauffeur connaît bien Paris et partagera ce qu'il sait en suggérant des arrêts, mais c'est un chauffeur, pas un guide agréé. Nous pouvons organiser un guide agréé sur demande." },
+        { "q": "Peut-on modifier le programme pendant la journée ?", "a": "Oui. Ajoutez ou retirez un arrêt, changez l'ordre, prolongez la réservation si l'emploi du temps du chauffeur le permet. C'est votre journée." },
+        { "q": "Les excursions hors de Paris coûtent-elles un supplément ?", "a": "Les longs trajets (Champagne, Giverny, Loire, Mont-Saint-Michel) sont chiffrés à prix forfaitaire selon la distance et la durée plutôt qu'au tarif horaire. Vous avez le prix avant de confirmer." },
+        { "q": "Comment régler ?", "a": "En espèces ou par carte, au chauffeur à la fin de la réservation. Aucun prépaiement exigé pour une réservation horaire standard." }
       ]
     },
     "finalCta": {
@@ -1489,5 +1488,13 @@
       "whatsapp": "WhatsApp",
       "footnote": "Disponible 24/7 · Réponse en 1 h · Prix fixe avant confirmation"
     }
+  },
+  "consent": {
+    "label": "Cookies",
+    "text": "Nous aimerions utiliser les cookies de Google Ads pour savoir si nos publicités mènent à des réservations. Rien ne se charge sans votre accord.",
+    "more": "Politique de confidentialité",
+    "refuse": "Refuser",
+    "accept": "Accepter",
+    "reopen": "Cookies"
   }
 }

@@ -538,13 +538,15 @@ const availableLabel =
   }
   @media (min-width: 768px) {
     .hero-picker {
-      max-width: 480px;
+      /* Never wider than its column: at 768px a plain 480px ran off the screen. */
+      width: 100%;
+      max-width: min(480px, 100%);
       margin-left: auto;
     }
   }
   @media (min-width: 1024px) {
     .hero-picker {
-      max-width: 520px;
+      max-width: min(520px, 100%);
     }
   }
 </style>

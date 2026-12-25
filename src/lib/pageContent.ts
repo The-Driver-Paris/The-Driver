@@ -6,19 +6,44 @@
 // means "use the compiled text" — so the compiled JSON stays the source of
 // truth and a cleared field restores the original.
 //
-// To make a landing page editable:
-//   1. add `export const prerender = false` to the page
-//   2. `const map = await loadOverrides(getServerClient(), 'disneyland', locale)`
-//   3. `const d = applyOverrides(t(locale).disneyland, map, '')`
-// Nothing else in the component changes.
+// The three landing pages are server-rendered and call `editedCopy()`. The
+// result is cached by Vercel's CDN (see `cacheOnCdn`), so visitors still get a
+// ready page and an edit shows up within a few minutes.
 
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database, Locale } from './database.types';
+import { getServerClient } from './supabase';
+import { t } from '../i18n';
 
 type Client = SupabaseClient<Database>;
 
 /** field_key ("hero.title") → override string. Only non-null values are kept. */
 export type OverrideMap = Map<string, string>;
+
+/** Pages whose text can be edited in the dashboard (same keys as src/i18n/*.json). */
+export const EDITABLE_PAGES = ['disneyland', 'parisTransfer', 'parisChauffeur'] as const;
+export type EditablePage = (typeof EDITABLE_PAGES)[number];
+/** The text of one page, as in src/i18n/en.json. */
+export type PageCopy<P extends EditablePage> = ReturnType<typeof t>[P];
+
+/** Not wording: route codes the price lookup needs, and icon names. */
+const TECHNICAL_KEYS = new Set(['from', 'to', 'icon']);
+
+/** Minutes, not days: a text edited in the dashboard must appear soon. */
+export function cacheOnCdn(headers: Headers): void {
+  headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
+  headers.set('Vercel-CDN-Cache-Control', 'max-age=300, stale-while-revalidate=86400');
+}
+
+/** The page's compiled text with the dashboard's edits applied. Never throws. */
+export async function editedCopy<P extends EditablePage>(page: P, locale: Locale): Promise<PageCopy<P>> {
+  const compiled: PageCopy<P> = t(locale)[page];
+  try {
+    return applyOverrides(compiled, await loadOverrides(getServerClient(), page, locale));
+  } catch {
+    return compiled; // Supabase not configured
+  }
+}
 
 /** Load every non-null override for one page + locale. Never throws — a content
  *  table that can't be read must degrade to the compiled copy, not a blank page. */
@@ -33,7 +58,8 @@ export async function loadOverrides(
       .from('page_overrides')
       .select('field_key, value')
       .eq('page_key', pageKey)
-      .eq('locale', locale);
+      .eq('locale', locale)
+      .abortSignal(AbortSignal.timeout(2500));
     if (error || !data) return map;
     for (const row of data) {
       if (typeof row.value === 'string' && row.value.trim() !== '') {
@@ -65,7 +91,7 @@ export function applyOverrides<T>(compiled: T, overrides: OverrideMap, prefix = 
     if (node && typeof node === 'object') {
       const out: Record<string, unknown> = {};
       for (const [k, v] of Object.entries(node)) {
-        out[k] = walk(v, path ? `${path}.${k}` : k);
+        out[k] = TECHNICAL_KEYS.has(k) ? v : walk(v, path ? `${path}.${k}` : k);
       }
       return out;
     }
@@ -88,7 +114,9 @@ export function flattenCopy(compiled: unknown, prefix = ''): { path: string; tex
     } else if (Array.isArray(node)) {
       node.forEach((item, i) => walk(item, path ? `${path}.${i}` : String(i)));
     } else if (node && typeof node === 'object') {
-      for (const [k, v] of Object.entries(node)) walk(v, path ? `${path}.${k}` : k);
+      for (const [k, v] of Object.entries(node)) {
+        if (!TECHNICAL_KEYS.has(k)) walk(v, path ? `${path}.${k}` : k);
+      }
     }
   };
   walk(compiled, prefix);

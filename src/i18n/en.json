@@ -150,7 +150,8 @@
       "vehicleOrSimilar": "or similar"
     },
     "submit": {
-      "cta": "Confirm my booking"
+      "cta": "Confirm my booking",
+      "error": "Your booking could not be sent. Please try again, or book on WhatsApp: +33 6 34 30 12 92"
     },
     "success": {
       "title": "Booking sent.",
@@ -531,9 +532,7 @@
     },
     "legalLine": {
       "siretLabel": "SIRET",
-      "siretValue": "—",
-      "licenseLabel": "VTC License",
-      "licenseValue": "—"
+      "licenseLabel": "VTC License"
     }
   },
   "pages": {
@@ -1489,5 +1488,13 @@
       "whatsapp": "WhatsApp",
       "footnote": "Available 24/7 · Reply within 1 hour · Fixed price before you confirm"
     }
+  },
+  "consent": {
+    "label": "Cookies",
+    "text": "We’d like to use Google Ads cookies to know whether our adverts lead to bookings. Nothing loads without your agreement.",
+    "more": "Privacy policy",
+    "refuse": "Refuse",
+    "accept": "Accept",
+    "reopen": "Cookies"
   }
 }

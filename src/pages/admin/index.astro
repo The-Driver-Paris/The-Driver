@@ -31,9 +31,9 @@ export const prerender = true;
   </div>
 
   <script>
+    import { adminT as T } from '../../lib/adminUi';
     import { getBrowserClient } from '../../lib/supabase';
     const sb = getBrowserClient();
-    const T = window.adminT;
 
     window.addEventListener('admin:ready', async (e) => {
       const detail = (e as CustomEvent).detail as { isOwner: boolean; sections: string[] };

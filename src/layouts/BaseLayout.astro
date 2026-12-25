@@ -3,8 +3,10 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFab from '../components/WhatsAppFab.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
 import FancyDateTime from '../components/FancyDateTime.astro';
 import { ClientRouter } from 'astro:transitions';
+import { REVIEW_AVERAGE, REVIEW_TOTAL_COUNT } from '../data/reviews.js';
 import { DEFAULT_LOCALE, LOCALES, pathForRoute, ROUTE_KEYS } from '../i18n';
 
 interface Props {
@@ -15,7 +17,7 @@ interface Props {
    * Route identifier for this page — drives canonical URL, hreflang alternates,
    * and the language switcher. Must match a key in ROUTES.
    */
-  routeKey?: 'home' | 'disneyland' | 'parisTransfer' | 'parisChauffeur' | 'blog' | 'fleet' | 'rates' | 'childSeats' | 'faqContact' | 'thankYou';
+  routeKey?: 'home' | 'disneyland' | 'parisTransfer' | 'parisChauffeur' | 'blog' | 'fleet' | 'rates' | 'childSeats' | 'faqContact' | 'thankYou' | 'legalNotice' | 'terms' | 'privacy';
   /**
    * Optional extra JSON-LD to inject below the LocalBusiness block (used by
    * e.g. the FAQ page to ship FAQPage schema, Tarifs for Service schema).
@@ -39,6 +41,8 @@ interface Props {
    * A site-absolute path with a trailing slash, e.g. `/blog/my-post/`.
    */
   canonicalPath?: string;
+  /** Picture for link previews (absolute URL). Defaults to the site's own card. */
+  image?: string;
 }
 
 const {
@@ -50,6 +54,7 @@ const {
   noindex = false,
   hreflang,
   canonicalPath,
+  image,
 } = Astro.props;
 
 const hreflangLocales = hreflang ?? LOCALES;
@@ -58,9 +63,13 @@ if (!ROUTE_KEYS.includes(routeKey)) {
   throw new Error(`BaseLayout: unknown routeKey "${routeKey}". Add it to src/i18n/routes.js.`);
 }
 
+// Dashboard text ends up in this JSON: "</script>" in it must stay text.
+const jsonLd = (schema: unknown) => JSON.stringify(schema).replace(/</g, '\\u003c');
+
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const canonical = `${siteUrl}${canonicalPath ?? pathForRoute(routeKey, locale)}`;
-const ogImage = `${siteUrl}/images/og-default.jpg`;
+const defaultImage = `${siteUrl}/images/og-default.jpg`;
+const ogImage = image ?? defaultImage;
 
 // LocalBusiness / TaxiService structured data — every page ships this so
 // Google can associate the business across all URLs.
@@ -71,13 +80,13 @@ const localBusinessSchema = {
   url: siteUrl || undefined,
   telephone: '+33634301292',
   email: 'thedriver.france@gmail.com',
-  image: ogImage,
+  image: defaultImage,
   areaServed: ['Paris', 'Île-de-France'],
   priceRange: '€€',
   aggregateRating: {
     '@type': 'AggregateRating',
-    ratingValue: '5.0',
-    reviewCount: '17',
+    ratingValue: REVIEW_AVERAGE.toFixed(1),
+    reviewCount: String(REVIEW_TOTAL_COUNT),
   },
 };
 
@@ -180,6 +189,7 @@ const extraSchemas = Array.isArray(structuredData)
       html.intro-pending nav,
       html.intro-pending footer,
       html.intro-pending .scroll-progress,
+      html.intro-pending .consent,
       html.intro-pending .wa-fab {
         visibility: hidden;
       }
@@ -205,20 +215,14 @@ const extraSchemas = Array.isArray(structuredData)
     {hreflangLocales.map((l) => (
       <link rel="alternate" hreflang={l} href={`${siteUrl}${pathForRoute(routeKey, l)}`} />
     ))}
-    <link rel="alternate" hreflang="x-default" href={`${siteUrl}${pathForRoute(routeKey, 'en')}`} />
+    {hreflangLocales.includes('en') && (
+      <link rel="alternate" hreflang="x-default" href={`${siteUrl}${pathForRoute(routeKey, 'en')}`} />
+    )}
 
-    {/* Fonts — Inter (body) + Fraunces (display). Preconnect + swap. */}
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500&display=swap"
-    />
+    {/* Fonts are self-hosted (@font-face in global.css). Preload the two files
+        every page needs above the fold. */}
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin.woff2" crossorigin />
 
     {/* Open Graph */}
     <meta property="og:type" content="website" />
@@ -228,9 +232,9 @@ const extraSchemas = Array.isArray(structuredData)
     <meta property="og:locale" content={locale} />
     <meta property="og:site_name" content="Driver Services" />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Driver Services — Private chauffeur in Paris" />
+    {!image && <meta property="og:image:width" content="1200" />}
+    {!image && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:alt" content={image ? title : 'Driver Services — Private chauffeur in Paris'} />
 
     {/* Twitter */}
     <meta name="twitter:card" content="summary_large_image" />
@@ -241,23 +245,13 @@ const extraSchemas = Array.isArray(structuredData)
     {/* Structured data — LocalBusiness on every page, plus any page-specific
         schema (FAQPage on /faq-contact, Service on /tarifs) passed via prop.
         `is:inline` keeps the script element in the <head> verbatim (no bundling). */}
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+    <script is:inline type="application/ld+json" set:html={jsonLd(localBusinessSchema)} />
     {extraSchemas.map((schema) => (
-      <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+      <script is:inline type="application/ld+json" set:html={jsonLd(schema)} />
     ))}
-
-    {/* No analytics or tracking scripts are installed. Add your own here
-        (Google Tag Manager, Plausible, Matomo…) if you want them. */}
 
     {/* Smooth cross-page fade (falls back to normal navigation in browsers without View Transitions) */}
     <ClientRouter fallback="none" />
-    <!-- Google Tag Manager -->
-    <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-M6DZ33KB');</script>
-    <!-- End Google Tag Manager -->
   </head>
   <body>
     {/* Welcome wave intro is mounted only by home pages (FR/EN/ES/IT) via
@@ -284,6 +278,9 @@ const extraSchemas = Array.isArray(structuredData)
         carries its own WhatsApp CTA (no redundant bar, no locale mismatch). */}
     {routeKey !== 'thankYou' && <WhatsAppFab locale={locale} />}
 
+    {/* Google Tag Manager loads from here, only after the visitor accepts. */}
+    <ConsentBanner locale={locale} />
+
     {/* Desktop-only on-brand date/time picker enhancer (script + styles). */}
     <FancyDateTime />
 
@@ -296,9 +293,5 @@ const extraSchemas = Array.isArray(structuredData)
       import '../scripts/card-tilt.js';
       import '../scripts/count-up.js';
     </script>
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M6DZ33KB"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
   </body>
 </html>

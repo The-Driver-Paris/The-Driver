@@ -1,9 +1,10 @@
 ---
 import { t, LOCALES, pathForRoute } from '../i18n';
+import { BUSINESS } from '../config/business';
 
 interface Props {
   locale: 'fr' | 'en' | 'es' | 'it';
-  routeKey?: 'home' | 'disneyland' | 'parisTransfer' | 'parisChauffeur' | 'blog' | 'fleet' | 'rates' | 'childSeats' | 'faqContact' | 'thankYou';
+  routeKey?: 'home' | 'disneyland' | 'parisTransfer' | 'parisChauffeur' | 'blog' | 'fleet' | 'rates' | 'childSeats' | 'faqContact' | 'thankYou' | 'legalNotice' | 'terms' | 'privacy';
 }
 
 const { locale, routeKey = 'home' } = Astro.props;
@@ -188,14 +189,15 @@ const destItems: SeoItem[] = seo.destinations.items;
       <p class="ft-legal-line">
         © {year} Driver Services
         <span class="ft-legal-sep">·</span>
-        <span>{f.legalLine.siretLabel} {f.legalLine.siretValue}</span>
+        <span>{f.legalLine.siretLabel} {BUSINESS.siret || '—'}</span>
         <span class="ft-legal-sep">·</span>
-        <span>{f.legalLine.licenseLabel} {f.legalLine.licenseValue}</span>
+        <span>{f.legalLine.licenseLabel} {BUSINESS.vtc || '—'}</span>
       </p>
       <ul class="ft-legal-links">
-        <li><a class="ft-legal-link" href="#">{f.legal}</a></li>
-        <li><a class="ft-legal-link" href="#">{f.terms}</a></li>
-        <li><a class="ft-legal-link" href="#">{f.privacy}</a></li>
+        <li><a class="ft-legal-link" href={pathForRoute('legalNotice', locale)}>{f.legal}</a></li>
+        <li><a class="ft-legal-link" href={pathForRoute('terms', locale)}>{f.terms}</a></li>
+        <li><a class="ft-legal-link" href={pathForRoute('privacy', locale)}>{f.privacy}</a></li>
+        <li><button type="button" class="ft-legal-link ft-legal-btn" data-consent-open>{strings.consent.reopen}</button></li>
       </ul>
     </div>
 
@@ -511,12 +513,13 @@ const destItems: SeoItem[] = seo.destinations.items;
     transition: color 200ms var(--ease-out);
     text-decoration: none;
   }
+  .ft-legal-btn { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
   .ft-legal-link:hover { color: var(--color-cream); }
 
   .ft-credit {
     margin: 20px 0 0;
     font-size: 12px;
-    color: color-mix(in oklab, var(--color-cream) 40%, transparent);
+    color: color-mix(in oklab, var(--color-cream) 60%, transparent);
   }
   /* Left-aligned on phones so the fixed WhatsApp button never covers it. */
   @media (min-width: 768px) {

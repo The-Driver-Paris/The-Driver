@@ -1,15 +1,18 @@
 ---
 import { pathForRoute } from '../i18n';
 import { parisTransferData } from '../utils/parisPages.js';
+import type { PageCopy } from '../lib/pageContent';
 import Icon from './Icon.astro';
 import PageCloseCTA from './PageCloseCTA.astro';
 
 interface Props {
   locale: 'fr' | 'en' | 'es' | 'it';
+  /** Page text with the dashboard's edits applied (lib/pageContent.ts). */
+  copy: PageCopy<'parisTransfer'>;
 }
 
-const { locale } = Astro.props;
-const { d, routeItems, faqItems } = parisTransferData(locale);
+const { locale, copy } = Astro.props;
+const { d, routeItems, faqItems } = parisTransferData(locale, copy);
 
 const homePath = pathForRoute('home', locale);
 function bookHref(from: string, to: string): string {
@@ -63,7 +66,7 @@ const WA_SVG =
       <p class="body-lg mt-3 pt-head-sub">{d.routes.sub}</p>
     </div>
     <ul class="pt-route-grid" data-reveal data-reveal-delay="1">
-      {routeItems.map((r: any) => (
+      {routeItems.map((r) => (
         <li class="pt-route-card">
           <div class="pt-route-body">
             <h3 class="pt-route-name">{r.name}</h3>
@@ -102,7 +105,7 @@ const WA_SVG =
       <p class="body-lg mt-3 pt-head-sub">{d.included.sub}</p>
     </div>
     <ul class="pt-inc-grid" data-reveal data-reveal-delay="1">
-      {d.included.items.map((item: any) => (
+      {d.included.items.map((item) => (
         <li class="pt-inc-card">
           <span class="pt-inc-icon" aria-hidden="true"><Icon name={item.icon} size={22} strokeWidth={1.6} /></span>
           <h3 class="pt-inc-title">{item.title}</h3>
@@ -125,7 +128,7 @@ const WA_SVG =
       {[
         { img: 'tesla', data: d.vehicles.car },
         { img: 'vito', data: d.vehicles.van },
-      ].map((v: any) => (
+      ].map((v) => (
         <article class="pt-veh-card">
           <div class="pt-veh-media">
             <picture>
@@ -155,7 +158,7 @@ const WA_SVG =
       <h2 id="pt-how-h" class="h2 text-balance">{d.how.heading}</h2>
     </div>
     <ol class="pt-how-grid" data-reveal data-reveal-delay="1">
-      {d.how.steps.map((step: any, i: number) => (
+      {d.how.steps.map((step, i) => (
         <li class="pt-how-step">
           <span class="pt-how-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3 class="pt-how-title">{step.title}</h3>
@@ -180,7 +183,7 @@ const WA_SVG =
       <h2 id="pt-faq-h" class="h2 text-balance">{d.faq.heading}</h2>
     </header>
     <ul class="pt-faq-list mt-10 md:mt-14">
-      {faqItems.map((item: any, i: number) => (
+      {faqItems.map((item, i) => (
         <li class="pt-faq-row" data-reveal data-reveal-delay={String((i % 4) + 1)}>
           <details class="pt-faq-item">
             <summary class="pt-faq-summary">

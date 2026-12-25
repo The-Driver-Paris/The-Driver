@@ -46,11 +46,10 @@ const SECTION_KEYS = GRANTABLE_SECTIONS.map((s) => s.key);
   </script>
 
   <script>
+    import { adminT as T, adminToast as toast } from '../../../lib/adminUi';
     import { getBrowserClient } from '../../../lib/supabase';
     const { grantable } = window.__team!;
     const sb = getBrowserClient();
-    const toast = window.adminToast;
-    const T = window.adminT;
     const staffHost = document.querySelector<HTMLElement>('[data-staff]')!;
     const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 

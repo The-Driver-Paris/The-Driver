@@ -27,9 +27,13 @@ Two things reach the outside world:
 The WhatsApp button and phone links need nothing — they work the moment the
 site is online.
 
-**There is no analytics or tracking code in this project.** No Google Tag
-Manager, no Google Analytics, no cookies, no consent banner needed. If you want
-analytics, install your own — see §6.
+**Google Tag Manager (`GTM-M6DZ33KB`) loads only after the visitor clicks
+"Accept"** in the cookie banner. See §6 before adding any tag to it.
+
+**Company details to fill in:** `src/config/business.ts` (legal name, address,
+SIRET, VTC number, consumer mediator). Until then the footer and the legal pages
+show "[to be completed]". The texts of those pages are in `src/i18n/legal/`; they
+are standard wording and should be read by a professional.
 
 ---
 
@@ -267,6 +271,18 @@ for real, and before handing admin access to anyone else.
 
 ---
 
+The link in that e-mail opens `/admin/login/`, which asks for a new password.
+In Supabase → Authentication → URL Configuration, `https://thedriver.fr/admin/login/`
+must be listed under Redirect URLs, otherwise the link opens the home page.
+
+---
+
+## 3C. Database migrations
+
+Files in `supabase/migrations/` are run by hand, in order, in Supabase → SQL
+Editor. `0007_hardening.sql` and `0008_backfill_bookings.sql` (December 2026)
+can be run twice without harm; the undo steps are at the top of `0007`.
+
 ## 4. Where to edit things
 
 | What | File |
@@ -276,18 +292,19 @@ for real, and before handing admin access to anyone else.
 | **Vehicles** | `src/data/vehicles.js` |
 | **All visible text, every language** | `src/i18n/fr.json`, `en.json`, `es.json`, `it.json`. No text is hardcoded in components — add a key here and reference it as `t(locale).section.key`. |
 | **Reviews** | `src/data/reviews.js` |
-| **Chauffeur's receiving address** | `worker/worker.js` → `CLIENT_TO` |
-| **Email sender address** | `worker/worker.js` → `FROM_ADDRESS` (its domain must be verified in Resend) |
-| **Booking email design** | `worker/templates/clientEmail.js` (French, to chauffeur), `worker/templates/customerEmail.js` (English, to customer) |
-| **Contact email design** | `worker/templates/contactEmail.js` (French, to chauffeur) |
+| **Chauffeur's receiving address** | `src/pages/api/submit-form.ts` → `CLIENT_TO` |
+| **Email sender address** | `src/pages/api/submit-form.ts` → `FROM_ADDRESS` (its domain must be verified in Resend) |
+| **Booking email design** | `src/lib/email/clientEmail.js` (French, to chauffeur), `src/lib/email/customerEmail.js` (English, to customer) |
+| **Contact email design** | `src/lib/email/contactEmail.js` (French, to chauffeur) |
 | **Phone / WhatsApp number** | Search the repo for `33634301292` |
 | **Contact email shown on the site** | Search for `thedriver.france@gmail.com` |
 | **Global styles** | `src/styles/global.css` |
 | **Head tags, schema.org** | `src/layouts/BaseLayout.astro` |
 
-Changing an email template only needs the Worker redeployed
-(`cd worker && npm run deploy`) — no site rebuild. Changing anything under
-`src/` needs a site rebuild.
+Changing anything under `src/`, e-mail templates included, needs a new
+deployment. The text of the three landing pages (Disneyland, airport transfer,
+chauffeur hire) is the exception: edit it in the dashboard under Content, it
+appears on the site within about five minutes.
 
 ---
 
@@ -314,14 +331,12 @@ Favicons regenerate from `public/favicon.svg` via `npm run generate-favicons`.
 
 ## 6. Adding analytics
 
-The project ships with none. To add Google Tag Manager, Plausible, Matomo or
-anything else, put the snippet in `src/layouts/BaseLayout.astro` — there is a
-marked comment in the `<head>` showing where. It applies to all 21 pages at
-once.
-
-If you use a cookie-based tool (Google Analytics/GTM), French and EU law
-requires a consent banner. Cookieless tools (Plausible, Matomo in cookieless
-mode) do not.
+Google Tag Manager is loaded by `src/scripts/consent.ts`, after "Accept" only.
+The choice is kept 6 months; the "Cookies" link in the footer reopens the banner.
+Add new cookie-based tools as tags inside Tag Manager, so they wait for consent
+too, and name them in the banner and the privacy policy (`src/i18n/`). Cookieless
+tools (Plausible, Matomo in cookieless mode) can go in
+`src/layouts/BaseLayout.astro`.
 
 ---
 
@@ -329,8 +344,8 @@ mode) do not.
 
 | Symptom | Cause |
 |---|---|
-| "Missing form config" on either form | `PUBLIC_WORKER_URL` empty, or set but the site wasn't rebuilt after |
-| Booking form says success, no email arrives | `thedriver.fr` not Verified in Resend, or the Resend key wasn't set as a Worker secret. Run `npx wrangler tail` in `worker/` and submit again to see the real error. |
+| "Missing form config" on either form | The page's inline settings are missing: look for a build error in Vercel |
+| Booking form says success, no email arrives | `thedriver.fr` not Verified in Resend, or `RESEND_API_KEY` is missing or wrong in Vercel. The real error is in Vercel → Logs, filter on `/api/submit-form`. Lines starting with `Dashboard copy refused` mean the e-mail left but the booking isn't in the dashboard. |
 | Chauffeur gets the email, customer doesn't | Customer address typo, or it landed in spam — the Resend dashboard logs every send |
 | A page 404s after deploy | Host isn't serving directory-style URLs. On nginx: `try_files $uri $uri/ $uri/index.html =404;` |
 | Build fails on Node version | Needs Node ≥ 22.12. On Vercel: Settings → General → Node.js Version |

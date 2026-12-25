@@ -18,7 +18,7 @@ export const GET: APIRoute = async () => {
     const { posts } = await listPublishedPosts(db, { locale: 'en', page: 1, pageSize: 30 });
     items = posts
       .map((p) => {
-        const url = `${SITE}/blog/${p.slug}`;
+        const url = `${SITE}/blog/${p.slug}/`;
         const date = new Date(p.published_at ?? p.created_at).toUTCString();
         return `    <item>
       <title>${esc(p.title)}</title>

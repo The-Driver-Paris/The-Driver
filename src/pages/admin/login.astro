@@ -18,6 +18,7 @@ export const prerender = true;
         --a-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Arial, sans-serif;
       }
       * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
       body {
         margin: 0; min-height: 100dvh; display: grid; place-items: center;
         background: radial-gradient(120% 120% at 50% 0%, #16263c 0%, var(--a-bg) 60%);
@@ -58,8 +59,16 @@ export const prerender = true;
       <label for="password" data-i18n="login.password">Password</label>
       <input id="password" name="password" type="password" autocomplete="current-password" required />
       <button type="submit" data-submit data-i18n="login.submit">Sign in</button>
-      <p class="msg" data-msg></p>
+      <p class="msg" data-msg role="status"></p>
       <a class="reset" href="#" data-reset data-i18n="login.forgot">Forgot password?</a>
+    </form>
+
+    <form data-recover hidden>
+      <div class="wm"><span class="dot"></span>THE&nbsp;DRIVER</div>
+      <label for="new-password" data-i18n="account.new">New password</label>
+      <input id="new-password" type="password" autocomplete="new-password" minlength="8" required />
+      <button type="submit" data-i18n="account.update">Update password</button>
+      <p class="msg" data-recover-msg role="status"></p>
     </form>
 
     <script>
@@ -78,12 +87,39 @@ export const prerender = true;
       });
       document.title = `${T('login.title')} · The Driver`;
 
+      // The link in the reset e-mail comes back here. Read the address before the
+      // client is created: it removes the token from it.
+      const back = new URLSearchParams(location.hash.slice(1));
+      const recovering = back.get('type') === 'recovery';
+      const linkExpired = back.has('error');
+
       const sb = getBrowserClient();
       const form = document.querySelector<HTMLFormElement>('[data-login]')!;
       const msg = document.querySelector<HTMLElement>('[data-msg]')!;
       const btn = document.querySelector<HTMLButtonElement>('[data-submit]')!;
 
-      sb.auth.getSession().then(({ data }) => { if (data.session) location.href = '/admin/'; });
+      const recover = document.querySelector<HTMLFormElement>('[data-recover]')!;
+      const recoverMsg = document.querySelector<HTMLElement>('[data-recover-msg]')!;
+      const showRecover = () => { form.hidden = true; recover.hidden = false; };
+
+      if (linkExpired) { msg.textContent = T('login.linkExpired'); msg.className = 'msg err'; }
+
+      sb.auth.getSession().then(({ data }) => {
+        if (recovering && data.session) showRecover();
+        else if (recovering) { msg.textContent = T('login.linkExpired'); msg.className = 'msg err'; }
+        else if (data.session) location.href = '/admin/';
+      }).catch(() => { /* stay on the sign-in form */ });
+
+      recover.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = document.querySelector<HTMLInputElement>('#new-password')!;
+        const save = recover.querySelector('button')!;
+        save.disabled = true;
+        const { error } = await sb.auth.updateUser({ password: input.value });
+        save.disabled = false;
+        if (error) { recoverMsg.textContent = T('account.updateError'); recoverMsg.className = 'msg err'; return; }
+        location.href = '/admin/';
+      });
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();

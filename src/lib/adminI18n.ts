@@ -3,8 +3,8 @@
 // Usage:
 //   • static markup: <span data-i18n="nav.blog">Blog</span>  (the shell's
 //     runtime replaces textContent on load and on language change)
-//   • dynamic markup / JS: window.adminT('toast.saved')
-//   • language: window.adminLang  (read) — set via the sidebar switcher, which
+//   • dynamic markup / JS: adminT('toast.saved'), imported from ./adminUi
+//   • language: adminLang from ./adminUi (read) — set via the sidebar switcher, which
 //     stores it in localStorage['thedriver-admin-lang'] and re-runs the runtime
 //
 // Keep keys flat-dotted. Every key must exist in all four maps.
@@ -185,6 +185,25 @@ const en: Dict = {
   'account.wrongCurrent': 'Your current password is incorrect.',
   'account.updated': 'Password updated.',
   'account.updateError': 'Could not update the password.',
+
+  'common.retry': "Try again",
+  'blog.whenRequired': "Choose the publish date first",
+  'login.linkExpired': "This link has expired. Ask for a new one.",
+  'bookings.oneWay': "One way",
+  'bookings.roundTrip': "Round trip",
+  'bookings.seat.cosy': "infant carrier",
+  'bookings.seat.siege': "baby seat",
+  'bookings.seat.rehausseur': "booster",
+  'bookings.d.trip': "Trip",
+  'bookings.d.return': "Return",
+  'bookings.d.vehicle': "Vehicle",
+  'bookings.d.flight': "Flight",
+  'bookings.d.train': "Train",
+  'bookings.d.pickup': "Pickup address",
+  'bookings.d.dropoff': "Drop-off address",
+  'bookings.d.seats': "Child seats",
+  'bookings.d.stop': "Extra stop",
+  'bookings.d.language': "Language",
 };
 
 const fr: Dict = {
@@ -352,6 +371,25 @@ const fr: Dict = {
   'account.wrongCurrent': 'Votre mot de passe actuel est incorrect.',
   'account.updated': 'Mot de passe mis à jour.',
   'account.updateError': 'Impossible de mettre à jour le mot de passe.',
+
+  'common.retry': "Réessayer",
+  'blog.whenRequired': "Choisissez d’abord la date de publication",
+  'login.linkExpired': "Ce lien a expiré. Demandez-en un nouveau.",
+  'bookings.oneWay': "Aller simple",
+  'bookings.roundTrip': "Aller-retour",
+  'bookings.seat.cosy': "cosy",
+  'bookings.seat.siege': "siège bébé",
+  'bookings.seat.rehausseur': "rehausseur",
+  'bookings.d.trip': "Trajet",
+  'bookings.d.return': "Retour",
+  'bookings.d.vehicle': "Véhicule",
+  'bookings.d.flight': "Vol",
+  'bookings.d.train': "Train",
+  'bookings.d.pickup': "Adresse de départ",
+  'bookings.d.dropoff': "Adresse d’arrivée",
+  'bookings.d.seats': "Sièges enfant",
+  'bookings.d.stop': "Arrêt supplémentaire",
+  'bookings.d.language': "Langue",
 };
 
 const es: Dict = {
@@ -519,6 +557,25 @@ const es: Dict = {
   'account.wrongCurrent': 'Tu contraseña actual es incorrecta.',
   'account.updated': 'Contraseña actualizada.',
   'account.updateError': 'No se pudo actualizar la contraseña.',
+
+  'common.retry': "Reintentar",
+  'blog.whenRequired': "Elija primero la fecha de publicación",
+  'login.linkExpired': "Este enlace ha caducado. Solicite uno nuevo.",
+  'bookings.oneWay': "Solo ida",
+  'bookings.roundTrip': "Ida y vuelta",
+  'bookings.seat.cosy': "portabebés",
+  'bookings.seat.siege': "silla de bebé",
+  'bookings.seat.rehausseur': "elevador",
+  'bookings.d.trip': "Trayecto",
+  'bookings.d.return': "Vuelta",
+  'bookings.d.vehicle': "Vehículo",
+  'bookings.d.flight': "Vuelo",
+  'bookings.d.train': "Tren",
+  'bookings.d.pickup': "Dirección de recogida",
+  'bookings.d.dropoff': "Dirección de destino",
+  'bookings.d.seats': "Sillas infantiles",
+  'bookings.d.stop': "Parada adicional",
+  'bookings.d.language': "Idioma",
 };
 
 const it: Dict = {
@@ -686,6 +743,25 @@ const it: Dict = {
   'account.wrongCurrent': 'La password attuale non è corretta.',
   'account.updated': 'Password aggiornata.',
   'account.updateError': 'Impossibile aggiornare la password.',
+
+  'common.retry': "Riprova",
+  'blog.whenRequired': "Scelga prima la data di pubblicazione",
+  'login.linkExpired': "Questo link è scaduto. Ne richieda uno nuovo.",
+  'bookings.oneWay': "Solo andata",
+  'bookings.roundTrip': "Andata e ritorno",
+  'bookings.seat.cosy': "ovetto",
+  'bookings.seat.siege': "seggiolino",
+  'bookings.seat.rehausseur': "alzatina",
+  'bookings.d.trip': "Tragitto",
+  'bookings.d.return': "Ritorno",
+  'bookings.d.vehicle': "Veicolo",
+  'bookings.d.flight': "Volo",
+  'bookings.d.train': "Treno",
+  'bookings.d.pickup': "Indirizzo di partenza",
+  'bookings.d.dropoff': "Indirizzo di arrivo",
+  'bookings.d.seats': "Seggiolini",
+  'bookings.d.stop': "Fermata extra",
+  'bookings.d.language': "Lingua",
 };
 
 export const ADMIN_STRINGS: Record<AdminLang, Dict> = { en, fr, es, it };

@@ -14,7 +14,7 @@ export const prerender = true;
   </div>
 
   <div class="a-filters">
-    <select class="a-select" data-filter>
+    <select class="a-select" data-filter aria-label="Status">
       <option value="" data-i18n="common.allStatuses">All statuses</option>
       <option value="new" data-i18n="status.new">New</option>
       <option value="contacted" data-i18n="status.contacted">Contacted</option>
@@ -22,25 +22,52 @@ export const prerender = true;
       <option value="done" data-i18n="status.done">Done</option>
       <option value="cancelled" data-i18n="status.cancelled">Cancelled</option>
     </select>
-    <input class="a-input" data-search data-i18n-ph="bookings.searchPh" placeholder="Search name, email, route…" />
+    <input class="a-input" type="search" aria-label="Search" data-search data-i18n-ph="bookings.searchPh" placeholder="Search name, email, route…" />
   </div>
 
   <div data-list><div class="a-empty" data-i18n="common.loading">Loading…</div></div>
 
+  <style is:global>
+    .bk-dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 10px 0 12px; font-size: 13px; }
+    .bk-dl dt { color: var(--a-muted); }
+    .bk-dl dd { margin: 0; overflow-wrap: anywhere; }
+  </style>
+
   <script>
+    import { adminT as T, adminToast as toast } from '../../../lib/adminUi';
     import { getBrowserClient } from '../../../lib/supabase';
+    import { toCsv } from '../../../lib/csv';
     import type { BookingRow, BookingStatus } from '../../../lib/database.types';
     const sb = getBrowserClient();
-    const toast = window.adminToast;
-    const T = window.adminT;
     const list = document.querySelector<HTMLElement>('[data-list]')!;
     const filter = document.querySelector<HTMLSelectElement>('[data-filter]')!;
     const search = document.querySelector<HTMLInputElement>('[data-search]')!;
     const STATUSES = ['new', 'contacted', 'confirmed', 'done', 'cancelled'];
     let cache: BookingRow[] = [];
+    // Everything except `raw`, the full original request: the list never shows it.
+    const COLUMNS = 'id, created_at, status, from_loc, to_loc, trip_type, pax, vehicle, trip_date, trip_time, return_date, return_time, flight_number, train_number, pickup_address, dropoff_address, child_seats, extra_stop, first_name, last_name, phone, email, price_estimate, locale, source, notes';
 
     const esc = (s: unknown) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
     const fmt = (iso: string) => new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+
+    // Kept across re-renders: filtering the list must not erase a note being typed.
+    const drafts = new Map<string, string>();
+    const open = new Set<string>();
+
+    function detailRows(b: BookingRow): string {
+      const seats = (['cosy', 'siege', 'rehausseur'] as const)
+        .map((k) => [Number(b.child_seats?.[k] ?? 0), T('bookings.seat.' + k)] as const)
+        .filter(([n]) => n > 0).map(([n, label]) => `${n} × ${label}`).join(', ');
+      const rows: [string, string | null][] = [
+        ['trip', b.trip_type ? T(/round/i.test(b.trip_type) ? 'bookings.roundTrip' : 'bookings.oneWay') : null],
+        ['return', [b.return_date, b.return_time].filter(Boolean).join(' ') || null],
+        ['vehicle', b.vehicle], ['flight', b.flight_number], ['train', b.train_number],
+        ['pickup', b.pickup_address], ['dropoff', b.dropoff_address],
+        ['seats', seats || null], ['stop', b.extra_stop === 'yes' ? '✓' : b.extra_stop],
+        ['language', b.locale?.toUpperCase() ?? null],
+      ];
+      return rows.filter(([, v]) => v).map(([k, v]) => `<dt>${T('bookings.d.' + k)}</dt><dd>${esc(v)}</dd>`).join('');
+    }
 
     function render() {
       const term = search.value.trim().toLowerCase();
@@ -59,23 +86,23 @@ export const prerender = true;
               <span style="color:var(--a-muted)">${esc(b.from_loc)} → ${esc(b.to_loc)} · ${esc(b.pax)} pax · ${esc(b.trip_date) || ''} ${esc(b.trip_time) || ''}</span><br>
               <span style="color:#98a2b0;font-size:12px">${fmt(b.created_at)} · ${esc(b.email)} · ${esc(b.phone)} · ${b.price_estimate ? '€' + b.price_estimate : ''}</span>
             </div>
-            <select class="a-select a-btn-sm" data-status data-id="${b.id}" style="min-width:150px;max-width:170px">
+            <select class="a-select a-btn-sm" aria-label="${T('blog.fStatus')}" data-status data-id="${b.id}" style="min-width:150px;max-width:170px">
               ${STATUSES.map((s) => `<option value="${s}" ${s === b.status ? 'selected' : ''}>${T('status.' + s)}</option>`).join('')}
             </select>
           </div>
-          <details style="margin-top:10px">
+          <details style="margin-top:10px" data-details="${b.id}" ${open.has(b.id) ? 'open' : ''}>
             <summary style="cursor:pointer;color:var(--a-muted)">${T('bookings.details')}</summary>
-            <pre style="white-space:pre-wrap;font-size:12px;color:#46525f;background:#f6f8fa;padding:10px;border-radius:8px;overflow-x:auto">${esc(JSON.stringify({ flight: b.flight_number, train: b.train_number, pickup: b.pickup_address, dropoff: b.dropoff_address, trip_type: b.trip_type, return: [b.return_date, b.return_time], child_seats: b.child_seats, extra_stop: b.extra_stop, locale: b.locale, source: b.source }, null, 2))}</pre>
-            <textarea class="a-textarea" data-notes data-id="${b.id}" style="min-height:60px" placeholder="${T('bookings.notesPh')}">${esc(b.notes)}</textarea>
+            <dl class="bk-dl">${detailRows(b)}</dl>
+            <textarea class="a-textarea" data-notes data-id="${b.id}" style="min-height:60px" aria-label="${T('bookings.notesPh')}" placeholder="${T('bookings.notesPh')}">${esc(drafts.get(b.id) ?? b.notes)}</textarea>
             <button class="a-btn a-btn-sm" data-savenotes data-id="${b.id}" style="margin-top:6px">${T('bookings.saveNotes')}</button>
           </details>
         </div>`).join('');
     }
 
     async function load() {
-      const { data, error } = await sb.from('bookings').select('*').order('created_at', { ascending: false }).limit(500);
+      const { data, error } = await sb.from('bookings').select(COLUMNS).order('created_at', { ascending: false }).limit(500);
       if (error) { list.innerHTML = `<div class="a-card a-empty a-error">${T('bookings.loadError')}</div>`; return; }
-      cache = data ?? [];
+      cache = (data ?? []) as BookingRow[];
       render();
     }
 
@@ -96,20 +123,36 @@ export const prerender = true;
       const ta = list.querySelector<HTMLTextAreaElement>(`[data-notes][data-id="${id}"]`)!;
       const { error } = await sb.from('bookings').update({ notes: ta.value }).eq('id', id);
       toast(error ? T('bookings.notesError') : T('bookings.notesSaved'), error ? 'err' : 'ok');
-      if (!error) { const row = cache.find((b) => b.id === id); if (row) row.notes = ta.value; }
+      if (!error) { drafts.delete(id); const row = cache.find((b) => b.id === id); if (row) row.notes = ta.value; }
     });
+    list.addEventListener('input', (e) => {
+      const ta = (e.target as HTMLElement).closest<HTMLTextAreaElement>('[data-notes]');
+      if (ta) drafts.set(ta.dataset.id!, ta.value);
+    });
+    list.addEventListener('toggle', (e) => {
+      const d = e.target as HTMLDetailsElement;
+      if (d.dataset.details) open[d.open ? 'add' : 'delete'](d.dataset.details);
+    }, true);
     filter.addEventListener('change', render);
     search.addEventListener('input', render);
 
-    document.querySelector('[data-export]')?.addEventListener('click', () => {
-      const cols: (keyof BookingRow)[] = ['created_at', 'status', 'first_name', 'last_name', 'email', 'phone', 'from_loc', 'to_loc', 'pax', 'trip_date', 'trip_time', 'price_estimate', 'locale', 'source', 'notes'];
-      const csv = [cols.join(',')].concat(
-        cache.map((b) => cols.map((c) => `"${String(b[c] ?? '').replace(/"/g, '""')}"`).join(',')),
-      ).join('\n');
+    document.querySelector('[data-export]')?.addEventListener('click', async () => {
+      // All bookings, not only the 500 on screen. The API returns 1,000 at most per call.
+      const cols = ['created_at', 'status', 'first_name', 'last_name', 'email', 'phone', 'from_loc', 'to_loc', 'pickup_address', 'dropoff_address', 'pax', 'vehicle', 'trip_type', 'trip_date', 'trip_time', 'return_date', 'return_time', 'flight_number', 'train_number', 'price_estimate', 'locale', 'notes'] as const;
+      const all: Record<string, unknown>[] = [];
+      for (let from = 0; ; from += 1000) {
+        const { data, error } = await sb.from('bookings').select(cols.join(', '))
+          .order('created_at', { ascending: false }).order('id').range(from, from + 999);
+        if (error) { toast(T('bookings.loadError'), 'err'); return; }
+        const rows = (data ?? []) as unknown as Record<string, unknown>[];
+        all.push(...rows);
+        if (rows.length < 1000) break;
+      }
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.href = URL.createObjectURL(new Blob([toCsv(cols, all)], { type: 'text/csv;charset=utf-8' }));
       a.download = `bookings-${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
+      URL.revokeObjectURL(a.href);
     });
 
     window.addEventListener('admin:ready', load);

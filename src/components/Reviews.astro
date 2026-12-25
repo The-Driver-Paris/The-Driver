@@ -118,7 +118,7 @@ function authorMetaLine(r: Review): string {
           data-count-to={REVIEW_AVERAGE}
           data-count-decimals="1"
         >{averageText}</span>
-        <span class="rv-stars" style={`--pct: ${stars(REVIEW_AVERAGE)}%`} aria-label={`${averageText} / 5`}>
+        <span class="rv-stars" role="img" style={`--pct: ${stars(REVIEW_AVERAGE)}%`} aria-label={`${averageText} / 5`}>
           <span class="rv-stars-empty">
             {Array.from({ length: 5 }).map(() => (
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -179,7 +179,7 @@ function authorMetaLine(r: Review): string {
                 </header>
 
                 {/* Star row — Google amber */}
-                <span class="rv-stars rv-stars-inline" style={`--pct: ${stars(rating)}%`} aria-label={`${rating}/5`}>
+                <span class="rv-stars rv-stars-inline" role="img" style={`--pct: ${stars(rating)}%`} aria-label={`${rating}/5`}>
                   <span class="rv-stars-empty">
                     {Array.from({ length: 5 }).map(() => (
                       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>

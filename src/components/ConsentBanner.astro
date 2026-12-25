@@ -1,0 +1,54 @@
+---
+// Refusing is as easy and as visible as accepting. Logic: src/scripts/consent.ts.
+import { t, pathForRoute } from '../i18n';
+
+interface Props { locale: 'fr' | 'en' | 'es' | 'it' }
+const { locale } = Astro.props;
+const c = t(locale).consent;
+---
+
+<section class="consent" data-consent aria-label={c.label} hidden>
+  <p class="consent-text">{c.text} <a href={pathForRoute('privacy', locale)}>{c.more}</a></p>
+  <div class="consent-actions">
+    <button type="button" class="consent-btn" data-consent-choice="denied">{c.refuse}</button>
+    <button type="button" class="consent-btn" data-consent-choice="granted">{c.accept}</button>
+  </div>
+</section>
+
+<script>
+  import '../scripts/consent';
+</script>
+
+<style>
+  .consent {
+    position: fixed;
+    inset-inline: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index: 58;
+    max-width: 440px;
+    padding: 16px;
+    border: 1px solid color-mix(in oklab, var(--color-cream) 22%, transparent);
+    border-radius: var(--radius-card);
+    background: var(--color-night);
+    color: var(--color-cream);
+    box-shadow: 0 18px 50px -12px rgba(0, 0, 0, 0.45);
+  }
+  .consent[hidden] { display: none; }
+  @media (min-width: 768px) { .consent { inset-inline: 20px auto; bottom: 20px; } }
+  .consent-text { margin: 0; font-size: 14px; line-height: 1.5; }
+  .consent-text a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .consent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .consent-btn {
+    min-height: 44px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .consent-btn:hover { background: var(--color-paper); }
+  .consent-btn:focus-visible, .consent-text a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+</style>

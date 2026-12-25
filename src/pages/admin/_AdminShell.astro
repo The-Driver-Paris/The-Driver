@@ -8,8 +8,8 @@
 // caller's admin_profiles row. RLS is the real boundary (queries return nothing
 // without an active profile) — this gate is UX only.
 //
-// i18n: UI language is client-side, stored in localStorage. window.adminT(key)
-// for JS strings; [data-i18n] / [data-i18n-ph] attributes for static markup.
+// i18n: UI language is client-side, stored in localStorage. adminT(key) from
+// lib/adminUi.ts for JS strings; [data-i18n] / [data-i18n-ph] attributes for static markup.
 //
 // Mobile drawer: static markup toggled by a class; body scroll-lock via
 // position:fixed at the saved offset (not overflow:hidden — iOS rubber-bands);
@@ -205,8 +205,12 @@ const sbOrigin = sbUrl ? new URL(sbUrl).origin : null;
         box-shadow: 0 0 0 3px var(--a-accent-weak);
       }
       .a-input::placeholder, .a-textarea::placeholder { color: #9aa6b4; }
+      /* Under 16px, iPhones zoom in on every field. */
+      @media (max-width: 719px) { .a-input, .a-textarea, .a-select { font-size: 16px; } }
       .a-textarea { min-height: 120px; resize: vertical; line-height: 1.6; }
       .a-select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23667487' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; padding-right: 32px; }
+      /* The 34px height minus the normal padding cut the text in half. */
+      .a-select.a-btn-sm { padding: 0 32px 0 12px; line-height: 32px; }
       .a-label { display: block; font-weight: 600; margin: 14px 0 5px; font-size: 13px; }
       .a-label:first-child { margin-top: 0; }
       .a-hint { color: var(--a-muted); font-size: 12px; margin-top: 4px; }
@@ -300,7 +304,7 @@ const sbOrigin = sbUrl ? new URL(sbUrl).origin : null;
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/></svg>
             <span data-i18n="nav.language">Language</span>
           </div>
-          <select class="a-langsel" data-langsel></select>
+          <select class="a-langsel" data-langsel aria-label="Language"></select>
         </div>
       </aside>
 
@@ -337,7 +341,7 @@ const sbOrigin = sbUrl ? new URL(sbUrl).origin : null;
           <span data-i18n="nav.signOut">Sign out</span>
         </button>
         <div class="a-langsel-label"><span data-i18n="nav.language">Language</span></div>
-        <select class="a-langsel" data-langsel></select>
+        <select class="a-langsel" data-langsel aria-label="Language"></select>
       </div>
     </div>
 
@@ -346,19 +350,12 @@ const sbOrigin = sbUrl ? new URL(sbUrl).origin : null;
     <script>
       import { getBrowserClient } from '../../lib/supabase';
       import { ADMIN_SECTIONS, canAccess, routeToSection } from '../../lib/adminSections';
-      import { ADMIN_STRINGS, ADMIN_LANGS, type AdminLang } from '../../lib/adminI18n';
+      import { ADMIN_LANGS } from '../../lib/adminI18n';
+      import { LANG_KEY, adminLang, adminT, adminToast as toast } from '../../lib/adminUi';
 
       // ── i18n runtime ──────────────────────────────────────────
-      const LANG_KEY = 'thedriver-admin-lang';
-      let lang: AdminLang = 'en';
-      try {
-        const stored = localStorage.getItem(LANG_KEY);
-        if (stored && stored in ADMIN_STRINGS) lang = stored as AdminLang;
-      } catch {}
-      const dict = ADMIN_STRINGS[lang];
-      const t = (k: string): string => dict[k] ?? ADMIN_STRINGS.en[k] ?? k;
-      window.adminT = t;
-      window.adminLang = lang;
+      const lang = adminLang;
+      const t = adminT;
       document.documentElement.lang = lang;
 
       function applyI18n(root: ParentNode = document) {
@@ -371,7 +368,6 @@ const sbOrigin = sbUrl ? new URL(sbUrl).origin : null;
           if (k) el.setAttribute('placeholder', t(k));
         });
       }
-      window.adminApplyI18n = applyI18n;
 
       // language selector (both copies)
       document.querySelectorAll<HTMLSelectElement>('[data-langsel]').forEach((sel) => {
@@ -393,16 +389,6 @@ const sbOrigin = sbUrl ? new URL(sbUrl).origin : null;
 
       applyI18n();
 
-      // ── toast ─────────────────────────────────────────────────
-      const toastHost = document.querySelector<HTMLElement>('[data-toasts]')!;
-      function toast(msg: string, kind: 'ok' | 'err' | '' = '') {
-        const el = document.createElement('div');
-        el.className = 'a-toast ' + kind;
-        el.textContent = msg;
-        toastHost.appendChild(el);
-        setTimeout(() => { el.style.transition = 'opacity .2s'; el.style.opacity = '0'; setTimeout(() => el.remove(), 200); }, 4000);
-      }
-      window.adminToast = toast;
 
       // ── drawer ────────────────────────────────────────────────
       const body = document.body;
@@ -495,12 +481,14 @@ const sbOrigin = sbUrl ? new URL(sbUrl).origin : null;
           if (location.pathname !== '/admin/login/') location.href = '/admin/login/';
           return;
         }
-        const { data: profile } = await sb
+        const { data: profile, error: profileError } = await sb
           .from('admin_profiles')
           .select('is_owner, sections, active')
           .eq('user_id', session.user.id)
           .maybeSingle();
 
+        // A failed read is not a refusal: say so instead of "No access".
+        if (profileError) throw profileError;
         if (!profile || !profile.active) { showGate('denied'); return; }
 
         const isOwner = !!profile.is_owner;
@@ -518,7 +506,19 @@ const sbOrigin = sbUrl ? new URL(sbUrl).origin : null;
         }));
       }
 
-      gate().catch((e) => { console.error(e); toast(t('toast.accessError'), 'err'); });
+      gate().catch(() => {
+        const box = document.querySelector('[data-gate="loading"] .a-card');
+        if (!box) return;
+        const p = document.createElement('p');
+        p.className = 'a-error';
+        p.setAttribute('role', 'alert');
+        p.textContent = t('toast.accessError');
+        const retry = document.createElement('button');
+        retry.className = 'a-btn';
+        retry.textContent = t('common.retry');
+        retry.addEventListener('click', () => location.reload());
+        box.replaceChildren(p, retry);
+      });
       sb.auth.onAuthStateChange((event) => {
         // INITIAL_SESSION is covered by the direct gate() call above.
         if (event === 'SIGNED_OUT') { location.href = '/admin/login/'; return; }

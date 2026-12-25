@@ -3,6 +3,7 @@
 
 import { disneylandData } from './disneyland.js';
 import { parisTransferData, parisChauffeurData } from './parisPages.js';
+import { PRICES } from '../config/prices.js';
 
 /**
  * Turn the localized FAQ categories tree into a flat FAQPage schema.
@@ -32,6 +33,9 @@ export function buildFaqPageSchema(faq) {
  * engines understand the priced service offerings.
  */
 export function buildRatesServiceSchema({ locale, siteUrl }) {
+  // Same range as the price grid on the page: one vehicle, 1 to 8 passengers.
+  const fares = Object.values(PRICES).flatMap((row) => Object.values(row));
+  const oneVehicle = fares.flatMap((f) => [f.p1to3, f.p4, f.p5, f.p6, f.p7, f.p8]);
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -46,9 +50,9 @@ export function buildRatesServiceSchema({ locale, siteUrl }) {
     offers: {
       '@type': 'AggregateOffer',
       priceCurrency: 'EUR',
-      lowPrice: '45',
-      highPrice: '200',
-      offerCount: '42',
+      lowPrice: String(Math.min(...oneVehicle)),
+      highPrice: String(Math.max(...oneVehicle)),
+      offerCount: String(fares.length),
       availability: 'https://schema.org/InStock',
       url: siteUrl,
     },
@@ -61,8 +65,8 @@ export function buildRatesServiceSchema({ locale, siteUrl }) {
  * offer plus a FAQPage schema built from the same resolved (price-substituted)
  * FAQ the page renders. Returns an array so BaseLayout emits both blocks.
  */
-export function buildDisneylandSchema({ locale, siteUrl }) {
-  const { routeItems, faqItems } = disneylandData(locale);
+export function buildDisneylandSchema({ locale, siteUrl, copy }) {
+  const { routeItems, faqItems } = disneylandData(locale, copy);
 
   const carFares = routeItems.map((r) => r.carFrom).filter((n) => typeof n === 'number');
   const vanFares = routeItems.map((r) => r.vanFrom).filter((n) => typeof n === 'number');
@@ -132,8 +136,8 @@ function faqPageFrom(faqItems) {
  * Paris airport-transfer landing page — Service + FAQPage JSON-LD, with the
  * priced routes feeding the AggregateOffer range.
  */
-export function buildParisTransferSchema({ locale, siteUrl }) {
-  const { routeItems, faqItems } = parisTransferData(locale);
+export function buildParisTransferSchema({ locale, siteUrl, copy }) {
+  const { routeItems, faqItems } = parisTransferData(locale, copy);
   const carFares = routeItems.map((r) => r.carFrom).filter((n) => typeof n === 'number');
   const vanFares = routeItems.map((r) => r.vanFrom).filter((n) => typeof n === 'number');
 
@@ -174,8 +178,8 @@ export function buildParisTransferSchema({ locale, siteUrl }) {
  * Paris chauffeur-by-the-hour / sightseeing landing page — Service + FAQPage
  * JSON-LD. Price is the hourly rate from src/config/prices.js.
  */
-export function buildParisChauffeurSchema({ locale, siteUrl }) {
-  const { faqItems, hourlyRate } = parisChauffeurData(locale);
+export function buildParisChauffeurSchema({ locale, siteUrl, copy }) {
+  const { faqItems, hourlyRate } = parisChauffeurData(locale, copy);
 
   const service = {
     '@context': 'https://schema.org',

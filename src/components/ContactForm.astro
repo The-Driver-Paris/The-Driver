@@ -329,8 +329,8 @@ const config = {
           successCard.classList.remove('hidden');
           successCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-      } catch (err) {
-        errorMsg.textContent = `${cfg.labels.error} ${(err as Error).message || ''}`.trim();
+      } catch {
+        errorMsg.textContent = cfg.labels.error;
         errorBlock.classList.remove('hidden');
       } finally {
         submit.disabled = false;

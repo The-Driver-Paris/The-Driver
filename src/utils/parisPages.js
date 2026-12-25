@@ -15,9 +15,9 @@ function fillTokens(str, map) {
   return String(str).replace(/\{(\w+)\}/g, (m, key) => (key in map ? String(map[key]) : m));
 }
 
-/** Paris airport-transfer page. @param {'fr'|'en'|'es'|'it'} locale */
-export function parisTransferData(locale) {
-  const d = t(locale).parisTransfer;
+/** Paris airport-transfer page. @param {'fr'|'en'|'es'|'it'} locale @param {typeof import('../i18n/en.json')['parisTransfer']} [copy] */
+export function parisTransferData(locale, copy = t(locale).parisTransfer) {
+  const d = copy;
 
   const priceCarCdg = getStartingPrice('CDG', 'Paris');
   const priceVanCdg = getExplicitPrice('CDG', 'Paris', 8);
@@ -37,9 +37,9 @@ export function parisTransferData(locale) {
   return { d, routeItems, faqItems, priceCarCdg, priceVanCdg };
 }
 
-/** Paris chauffeur-by-the-hour / sightseeing page. @param {'fr'|'en'|'es'|'it'} locale */
-export function parisChauffeurData(locale) {
-  const d = t(locale).parisChauffeur;
+/** Paris chauffeur-by-the-hour / sightseeing page. @param {'fr'|'en'|'es'|'it'} locale @param {typeof import('../i18n/en.json')['parisChauffeur']} [copy] */
+export function parisChauffeurData(locale, copy = t(locale).parisChauffeur) {
+  const d = copy;
 
   // `{hourlyRate}` is already resolved by t(); this is belt-and-braces for any
   // answer that also references it, and keeps the shape parallel with the

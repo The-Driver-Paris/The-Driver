@@ -17,9 +17,10 @@ function fillTokens(str, map) {
 /**
  * Resolve everything the Disneyland page needs for one locale.
  * @param {'fr'|'en'|'es'|'it'} locale
+ * @param {typeof import('../i18n/en.json')['disneyland']} [copy]
  */
-export function disneylandData(locale) {
-  const d = t(locale).disneyland;
+export function disneylandData(locale, copy = t(locale).disneyland) {
+  const d = copy;
 
   // Reference fares for the copy (CDG → Disneyland).
   const priceCarCdg = getStartingPrice('CDG', 'Disneyland');

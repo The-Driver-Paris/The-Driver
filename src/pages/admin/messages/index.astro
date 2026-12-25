@@ -11,7 +11,7 @@ export const prerender = true;
   </div>
 
   <div class="a-filters">
-    <select class="a-select" data-filter>
+    <select class="a-select" data-filter aria-label="Status">
       <option value="" data-i18n="common.allStatuses">All statuses</option>
       <option value="new" data-i18n="status.new">New</option>
       <option value="contacted" data-i18n="status.contacted">Contacted</option>
@@ -23,11 +23,10 @@ export const prerender = true;
   <div data-list><div class="a-empty" data-i18n="common.loading">Loading…</div></div>
 
   <script>
+    import { adminT as T, adminToast as toast } from '../../../lib/adminUi';
     import { getBrowserClient } from '../../../lib/supabase';
     import type { ContactMessageRow, MessageStatus } from '../../../lib/database.types';
     const sb = getBrowserClient();
-    const toast = window.adminToast;
-    const T = window.adminT;
     const list = document.querySelector<HTMLElement>('[data-list]')!;
     const filter = document.querySelector<HTMLSelectElement>('[data-filter]')!;
     const STATUSES = ['new', 'contacted', 'done', 'cancelled'];
@@ -45,7 +44,7 @@ export const prerender = true;
               <strong>${esc(m.first_name)}</strong> <span class="a-badge ${m.status}">${T('status.' + m.status)}</span><br>
               <span style="color:#98a2b0;font-size:12px">${fmt(m.created_at)} · ${esc(m.email)} · ${esc(m.language)}</span>
             </div>
-            <select class="a-select a-btn-sm" data-status data-id="${m.id}" style="min-width:150px;max-width:160px">
+            <select class="a-select a-btn-sm" aria-label="${T('blog.fStatus')}" data-status data-id="${m.id}" style="min-width:150px;max-width:160px">
               ${STATUSES.map((s) => `<option value="${s}" ${s === m.status ? 'selected' : ''}>${T('status.' + s)}</option>`).join('')}
             </select>
           </div>
@@ -55,9 +54,9 @@ export const prerender = true;
     }
 
     async function load() {
-      const { data, error } = await sb.from('contact_messages').select('*').order('created_at', { ascending: false }).limit(500);
+      const { data, error } = await sb.from('contact_messages').select('id, created_at, status, first_name, email, language, message').order('created_at', { ascending: false }).limit(500);
       if (error) { list.innerHTML = `<div class="a-card a-empty a-error">${T('messages.loadError')}</div>`; return; }
-      cache = data ?? []; render();
+      cache = (data ?? []) as ContactMessageRow[]; render();
     }
     list.addEventListener('change', async (e) => {
       const sel = (e.target as HTMLElement).closest<HTMLSelectElement>('[data-status]');

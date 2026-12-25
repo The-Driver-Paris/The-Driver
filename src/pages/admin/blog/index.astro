@@ -17,14 +17,14 @@ export const prerender = true;
   </div>
 
   <div class="a-filters">
-    <select class="a-select" data-filter-locale>
+    <select class="a-select" data-filter-locale aria-label="Language">
       <option value="" data-i18n="common.allLanguages">All languages</option>
       <option value="en">English</option>
       <option value="fr">Français</option>
       <option value="es">Español</option>
       <option value="it">Italiano</option>
     </select>
-    <select class="a-select" data-filter-status>
+    <select class="a-select" data-filter-status aria-label="Status">
       <option value="" data-i18n="common.allStatuses">All statuses</option>
       <option value="published" data-i18n="status.published">Published</option>
       <option value="scheduled" data-i18n="status.scheduled">Scheduled</option>
@@ -49,7 +49,7 @@ export const prerender = true;
   </div>
   <ul class="blist-cards" data-rows-cards></ul>
 
-  <style>
+  <style is:global>
     .blist-cards { list-style: none; margin: 0; padding: 0; display: none; flex-direction: column; gap: 10px; }
     @media (max-width: 719px) {
       .blist-table { display: none; }
@@ -70,11 +70,11 @@ export const prerender = true;
   </style>
 
   <script>
+    import { adminT as T } from '../../../lib/adminUi';
     import { getBrowserClient } from '../../../lib/supabase';
-    import { formatPostDate } from '../../../lib/blog';
+    import { formatPostDate, isLive, postPath } from '../../../lib/blog';
     import type { BlogPostRow } from '../../../lib/database.types';
     const sb = getBrowserClient();
-    const T = window.adminT;
     const tableBody = document.querySelector<HTMLElement>('[data-rows-table]')!;
     const cardsBox = document.querySelector<HTMLElement>('[data-rows-cards]')!;
     const fLocale = document.querySelector<HTMLSelectElement>('[data-filter-locale]')!;
@@ -85,7 +85,7 @@ export const prerender = true;
 
     const esc = (s: string) => (s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
     const statusLabel = (s: string) => T('status.' + s);
-    const dateOf = (p: BlogListRow) => (p.status === 'published' ? formatPostDate(p.published_at, p.locale) : formatPostDate(p.updated_at, p.locale));
+    const dateOf = (p: BlogListRow) => (p.status !== 'draft' && p.published_at ? formatPostDate(p.published_at, p.locale) : formatPostDate(p.updated_at, p.locale));
 
     function render(rows: BlogListRow[]) {
       if (!rows.length) {
@@ -102,7 +102,7 @@ export const prerender = true;
           <td>${p.locale.toUpperCase()}</td>
           <td><span class="a-badge ${p.status}">${statusLabel(p.status)}</span></td>
           <td style="white-space:nowrap">${dateOf(p)}</td>
-          <td><a class="prev" href="/blog/${esc(p.slug)}" target="_blank" rel="noopener" title="${T('common.preview')}">↗</a></td>
+          <td>${isLive(p) ? `<a class="prev" href="${postPath(p.locale, p.slug)}" target="_blank" rel="noopener" title="${T('common.preview')}" aria-label="${T('common.preview')}: ${esc(p.title)}">↗</a>` : ''}</td>
         </tr>`).join('');
       cardsBox.innerHTML = rows.map((p) => `
         <li class="blist-card">
@@ -114,7 +114,7 @@ export const prerender = true;
               <span>${p.locale.toUpperCase()}</span>
               <span>· ${dateOf(p)}</span>
             </span>
-            <a class="prev" href="/blog/${esc(p.slug)}" target="_blank" rel="noopener">${T('common.preview')} ↗</a>
+            ${isLive(p) ? `<a class="prev" href="${postPath(p.locale, p.slug)}" target="_blank" rel="noopener">${T('common.preview')} ↗</a>` : ''}
           </div>
         </li>`).join('');
     }

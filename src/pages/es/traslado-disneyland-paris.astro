@@ -1,12 +1,16 @@
 ---
+// Server-rendered (then cached) so text edited in the dashboard appears without a deploy.
+export const prerender = false;
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DisneylandPage from '../../components/DisneylandPage.astro';
-import { t } from '../../i18n';
+import { cacheOnCdn, editedCopy } from '../../lib/pageContent';
 import { buildDisneylandSchema } from '../../utils/schema.js';
 
 const locale = 'es' as const;
-const seo = t(locale).disneyland.seo;
-const schema = buildDisneylandSchema({ locale, siteUrl: Astro.site?.toString() ?? '' });
+const copy = await editedCopy('disneyland', locale);
+const seo = copy.seo;
+const schema = buildDisneylandSchema({ locale, copy, siteUrl: Astro.site?.toString() ?? '' });
+cacheOnCdn(Astro.response.headers);
 ---
 
 <BaseLayout
@@ -16,5 +20,5 @@ const schema = buildDisneylandSchema({ locale, siteUrl: Astro.site?.toString() ?
   description={seo.description}
   structuredData={schema}
 >
-  <DisneylandPage locale={locale} />
+  <DisneylandPage locale={locale} copy={copy} />
 </BaseLayout>

@@ -38,10 +38,9 @@ export const prerender = true;
   </div>
 
   <script>
+    import { adminT as T, adminToast as toast } from '../../../lib/adminUi';
     import { getBrowserClient } from '../../../lib/supabase';
     const sb = getBrowserClient();
-    const T = window.adminT;
-    const toast = window.adminToast;
 
     const emailEl = document.querySelector<HTMLElement>('[data-email]')!;
     const form = document.querySelector<HTMLFormElement>('[data-pw]')!;
