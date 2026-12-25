@@ -1,0 +1,35 @@
+name: Auto Blog VTC (EN + ES)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 7 */3 * *" # Tous les 3 jours à 07:00 UTC
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Gemini SDK
+        run: pip install -U google-genai
+
+      - name: Generate EN & ES articles
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/generate_vtc_posts.py
+
+      - name: Commit and push articles
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git diff --staged --quiet || git commit -m "feat(blog): add EN & ES VTC articles"
+          git push
